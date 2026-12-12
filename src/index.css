@@ -4,60 +4,69 @@
 
 @layer base {
   body {
-    background: radial-gradient(circle at top right, #0d2147 0%, #071329 55%, #040b18 100%);
-    min-height: 100vh;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    overflow-x: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F6F8F7;
+    color: #0F172A;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Plus Jakarta Sans', sans-serif;
   }
 }
 
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(22px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-22px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+/* Custom Range Slider Editorial Style */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
 }
 
-.animate-slide-right {
-  animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: #E2E8F0;
 }
 
-.animate-slide-left {
-  animation: slideInLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  background-color: #0F6E4A;
+  height: 20px;
+  width: 20px;
+  border-radius: 9999px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 110, 74, 0.35);
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
+/* Print / Save as PDF Rules for Banner Lapak */
 @media print {
-  body {
-    background: #ffffff !important;
-    color: #0f172a !important;
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
   }
+
+  body {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   .no-print {
     display: none !important;
   }
-  .print-only {
-    display: block !important;
+
+  .print-only-sheet {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 265mm !important;
+    box-sizing: border-box !important;
   }
 }
