@@ -1,165 +1,139 @@
-export const VALID_ACCESS_CODES = ['LARIS2027', 'RAMADHAN2027'];
-export const PRIMARY_ACCESS_CODE = 'LARIS2027';
+export const EXCLUSIVE_ACCESS_CODE = 'RAMADHAN2027';
 
-export const BUSINESS_CATEGORIES = [
-  { id: 'minuman', label: 'Minuman Segar & Es', icon: '🥤', peakHour: '11.30 - 17.30 WIB' },
-  { id: 'takjil', label: 'Takjil & Gorengan Hangat', icon: '🥟', peakHour: '15.30 - 18.00 WIB' },
-  { id: 'makanan', label: 'Makanan Berat & Lauk', icon: '🍱', peakHour: '11.00 - 13.30 & 17.00 - 20.00 WIB' },
-  { id: 'kue', label: 'Kue Kering & Hampers', icon: '🍪', peakHour: 'Sistem PO H-3 s/d H-1' },
-  { id: 'warung', label: 'Sembako & Warung Harian', icon: '🛒', peakHour: '06.30 - 10.00 & 16.00 - 20.00 WIB' },
-  { id: 'fashion', label: 'Fashion, Hijab & Perlengkapan', icon: '🧕', peakHour: '19.30 - 21.30 WIB' },
-  { id: 'jasa', label: 'Jasa & Layanan Sekitar', icon: '🛠️', peakHour: '08.00 - 17.00 WIB' },
+export const UNIVERSAL_TEMPLATES = [
+  {
+    id: 'minuman',
+    name: 'Minuman Segar & Es Kekinian',
+    icon: '🥤',
+    defaultProduct: 'Es Teler Creamy Cup Jumbo',
+    batchYield: 25,
+    unitLabel: 'cup',
+    items: [
+      { id: 'm1', name: 'Buah Alpukat, Nangka & Kelapa Muda', cost: 85000 },
+      { id: 'm2', name: 'Susu Kental Manis, Evaporasi & Gula', cost: 42000 },
+      { id: 'm3', name: 'Es Batu Kristal & Air Matang', cost: 15000 },
+      { id: 'm4', name: 'Cup 22oz, Tutup, Sedotan & Plastik', cost: 28000 },
+      { id: 'm5', name: 'Gas / Listrik / Operasional Lapak', cost: 15000 },
+    ],
+  },
+  {
+    id: 'takjil',
+    name: 'Jajanan Hangat & Gorengan',
+    icon: '🥟',
+    defaultProduct: 'Risol Mayo Premium (Isi 5)',
+    batchYield: 20,
+    unitLabel: 'boks',
+    items: [
+      { id: 't1', name: 'Tepung Terigu, Telur & Tepung Panir', cost: 48000 },
+      { id: 't2', name: 'Smoked Beef, Keju, Mayones & Saus', cost: 92000 },
+      { id: 't3', name: 'Minyak Goreng & Gas LPG', cost: 34000 },
+      { id: 't4', name: 'Boks Kraft, Kertas Minyak & Stiker', cost: 26000 },
+    ],
+  },
+  {
+    id: 'makanan',
+    name: 'Makanan Berat & Lauk Harian',
+    icon: '🍱',
+    defaultProduct: 'Nasi Ayam Bakar Madu Komplit',
+    batchYield: 20,
+    unitLabel: 'porsi',
+    items: [
+      { id: 'f1', name: 'Ayam Potong Segar (20 Potong)', cost: 130000 },
+      { id: 'f2', name: 'Beras Pulen & Lalapan Segar', cost: 45000 },
+      { id: 'f3', name: 'Bumbu Ungkep, Madu & Bahan Sambal', cost: 38000 },
+      { id: 'f4', name: 'Gas LPG, Arang & Minyak Goreng', cost: 22000 },
+      { id: 'f5', name: 'Lunch Box, Sendok & Plastik', cost: 25000 },
+    ],
+  },
+  {
+    id: 'kue',
+    name: 'Kue Kering & Hampers',
+    icon: '🍪',
+    defaultProduct: 'Nastar Wisman Toples 500gr',
+    batchYield: 10,
+    unitLabel: 'toples',
+    items: [
+      { id: 'k1', name: 'Mentega / Butter, Margarin & Tepung', cost: 165000 },
+      { id: 'k2', name: 'Selai Nanas Asli, Telur & Gula Halus', cost: 95000 },
+      { id: 'k3', name: 'Toples Tabung, Pita & Stiker Segel', cost: 55000 },
+      { id: 'k4', name: 'Listrik Oven / Gas Panggang', cost: 25000 },
+    ],
+  },
+  {
+    id: 'kopi',
+    name: 'Kopi Susu & Kedai Rumahan',
+    icon: '☕',
+    defaultProduct: 'Kopi Susu Gula Aren Botol 250ml',
+    batchYield: 20,
+    unitLabel: 'botol',
+    items: [
+      { id: 'c1', name: 'Biji Kopi Espresso Blend / Bubuk', cost: 55000 },
+      { id: 'c2', name: 'Susu UHT Full Cream & Krimer', cost: 64000 },
+      { id: 'c3', name: 'Gula Aren Cair Murni', cost: 24000 },
+      { id: 'c4', name: 'Botol Kale 250ml & Label Merek', cost: 32000 },
+    ],
+  },
+  {
+    id: 'fashion',
+    name: 'Fashion, Hijab & Reseller',
+    icon: '🧕',
+    defaultProduct: 'Pashmina Silk Premium',
+    batchYield: 20,
+    unitLabel: 'pcs',
+    items: [
+      { id: 'p1', name: 'Belanja Grosir 1 Kodi (20 Pcs)', cost: 760000 },
+      { id: 'p2', name: 'Ongkir Supplier ke Rumah', cost: 35000 },
+      { id: 'p3', name: 'Pouch Ziplock, Thank You Card & Lakban', cost: 45000 },
+    ],
+  },
+  {
+    id: 'jasa',
+    name: 'Jasa & Layanan Sekitar',
+    icon: '🛠️',
+    defaultProduct: 'Cuci Sepatu Deep Clean',
+    batchYield: 15,
+    unitLabel: 'pasang',
+    items: [
+      { id: 'j1', name: 'Sabun Khusus Sepatu & Parfum', cost: 45000 },
+      { id: 'j2', name: 'Sikat Halus, Lap Microfiber & Air', cost: 25000 },
+      { id: 'j3', name: 'Plastik Wrap & Silica Gel', cost: 20000 },
+    ],
+  },
+  {
+    id: 'custom',
+    name: 'Isi Sendiri dari Nol (Bebas)',
+    icon: '✍️',
+    defaultProduct: 'Produk Usaha Baru',
+    batchYield: 10,
+    unitLabel: 'pcs',
+    items: [
+      { id: 'x1', name: 'Bahan Baku Utama', cost: 50000 },
+      { id: 'x2', name: 'Kemasan & Perlengkapan', cost: 15000 },
+    ],
+  },
 ];
 
-export const LOCATION_TYPES = [
-  { id: 'teras', label: 'Teras Rumah / Dalam Gang', tip: 'Andalkan status WA tetangga, titik Google Maps, & spanduk panah di depan gang.' },
-  { id: 'jalan', label: 'Pinggir Jalan / Gerobak', tip: 'Wajib tulisan harga besar terbaca dari jarak 10 meter & aroma/visual mencolok.' },
-  { id: 'online', label: 'Online WA & Kurir Lokal', tip: 'Kunci kecepatan balas chat, foto asli tanpa edit berlebihan, & ongkir ditanggung pembeli.' },
-];
-
-export const HOOK_STRATEGIES = [
+export const INITIAL_PRODUCTS = [
   {
-    id: 'tebus_murah',
-    title: 'Tebus Murah Pendamping',
-    badge: 'Paling Ampuh Naikkan Omzet',
-    desc: 'Pembeli wajib beli menu utama harga normal dulu, baru boleh tebus item pendamping harga miring.',
-  },
-  {
-    id: 'early_bird',
-    title: 'Bonus 10 Pembeli Pertama',
-    badge: 'Bikin Lapak Cepat Antre',
-    desc: 'Memancing keramaian di 30 menit pertama buka lapak agar orang lewat mengira dagangan laris manis.',
-  },
-  {
-    id: 'tester_15',
-    title: 'Tester Gratis 15 Menit Jam Sepi',
-    badge: 'Pecah Telur Pembeli Ragu',
-    desc: 'Potong kecil/tuang cup mini khusus orang yang melambat di depan lapak saat jam mulai sepi.',
-  },
-  {
-    id: 'beli_3',
-    title: 'Paket Ramean Beli 3 Lebih Hemat',
-    badge: 'Cocok Keluarga & Kantor',
-    desc: 'Mendorong 1 pembeli membawa pulang 3 porsi sekaligus tanpa merusak harga satuan.',
+    id: 'prod-init-1',
+    name: 'Es Teler Creamy Cup Jumbo',
+    batchYield: 25,
+    unitLabel: 'cup',
+    items: [
+      { id: 'i1', name: 'Buah Alpukat, Nangka & Kelapa Muda', cost: 85000 },
+      { id: 'i2', name: 'Susu Kental Manis, Evaporasi & Gula', cost: 42000 },
+      { id: 'i3', name: 'Es Batu Kristal & Air Matang', cost: 15000 },
+      { id: 'i4', name: 'Cup 22oz, Tutup, Sedotan & Plastik', cost: 28000 },
+      { id: 'i5', name: 'Gas / Listrik / Operasional Lapak', cost: 15000 },
+    ],
+    priceTier: 'ideal',
+    customPrice: 12000,
+    targetNetProfit: 3000000,
+    sellingDays: 25,
+    equipmentCost: 850000,
+    monthlyRent: 450000,
+    promoType: 'discount_pct',
+    promoValue: 15,
+    todaySoldUnits: 0,
   },
 ];
-
-export const DAILY_CHECKLIST_ITEMS = [
-  {
-    id: 'chk_sign',
-    title: 'Papan Harga & Kalimat Pancingan Terpasang Jelas',
-    detail: 'Pastikan angka harga bulat (kelipatan Rp 500) terbaca jelas dari jarak 10 meter.',
-  },
-  {
-    id: 'chk_display',
-    title: 'Tampilan Stok Awal Terlihat Penuh & Higienis',
-    detail: 'Susun kemasan/wadah di bagian depan agar lapak terlihat siap diserbu, bukan sisaan.',
-  },
-  {
-    id: 'chk_wa',
-    title: 'Update Status WA 60 Menit Sebelum Jam Ramai',
-    detail: 'Posting foto asli proses racik/masak dengan skrip pancingan dari Slide 2.',
-  },
-  {
-    id: 'chk_change',
-    title: 'Uang Kembalian Pecahan Kecil Siap di Laci',
-    detail: 'Transaksi cepat tanpa nunggu tukar uang mencegah calon pembeli batal mampir.',
-  },
-  {
-    id: 'chk_upsell',
-    title: 'Ucapkan Kalimat Tambahan Saat Pembeli Bayar',
-    detail: 'Tawarkan menu pendamping atau kartu stempel sebelum pembeli melangkah pergi.',
-  },
-];
-
-export const INITIAL_CAMPAIGNS = [
-  {
-    id: 'camp-default-1',
-    productName: 'Es Teler Creamy Cup Jumbo',
-    category: 'minuman',
-    locationType: 'jalan',
-    sellingPrice: 15000,
-    hpp: 7500,
-    targetDailyRevenue: 450000,
-    hookStrategy: 'early_bird',
-    openHours: '15.00 - 18.00 WIB',
-    dailyQuota: 35,
-    moodTrigger: 'panas',
-    locationNote: 'Depan Minimarket Jl. Poros Utama (Bisa pesan WA, ongkir ditanggung pembeli)',
-    stampBuyCount: 5,
-    checklistDone: ['chk_sign', 'chk_wa'],
-  },
-];
-
-export function generateSignboardHooks(campaign, maxSafeHookBudget) {
-  const { productName, sellingPrice, hookStrategy, locationType } = campaign;
-  const priceText = `Rp ${Number(sellingPrice || 0).toLocaleString('id-ID')}`;
-  const bonusNominal = Math.max(1000, Math.floor(maxSafeHookBudget / 500) * 500);
-  const bonusText = `Rp ${bonusNominal.toLocaleString('id-ID')}`;
-
-  const hook1 = `BARU RACIK TIAP SORE! ${productName.toUpperCase()} - CUMA ${priceText} (STOK TERBATAS HARI INI)`;
-
-  let hook2 = '';
-  if (hookStrategy === 'tebus_murah') {
-    hook2 = `BELI 1 ${productName.toUpperCase()}, TEBUS MURAH MENU PENDAMPING MULAI ${bonusText}!`;
-  } else if (hookStrategy === 'early_bird') {
-    hook2 = `KHUSUS 10 PEMBELI PERTAMA HARI INI: GRATIS EXTRA TOPPING / BONUS SENILAI ${bonusText}!`;
-  } else if (hookStrategy === 'tester_15') {
-    hook2 = `RAGU RASANYA? COBA TESTER GRATIS DULU DI SINI - COCOK BARU BELI (${priceText})!`;
-  } else {
-    hook2 = `LEBIH HEMAT BUAT RAMEAN: AMBIL 3 ${productName.toUpperCase()} POTONGAN LANGSUNG ${bonusText}!`;
-  }
-
-  const hook3 =
-    locationType === 'teras'
-      ? `DAPUR RUMAHAN READY! ${productName.toUpperCase()} (${priceText}) - PESAN WA SEKARANG, TINGGAL AMBIL TANPA ANTRE!`
-      : `LAPAR / HAUS DI JALAN? MAMPIR 30 DETIK! ${productName.toUpperCase()} CUMA ${priceText} - KEMBALIAN PAS!`;
-
-  return [
-    { label: 'Papan Utama (Fokus Urgensi & Harga Jelas)', text: hook1 },
-    { label: 'Papan Umpan (Fokus Pancingan Pembeli Baru)', text: hook2 },
-    { label: 'Papan Lokasi (Fokus Praktis & Cepat)', text: hook3 },
-  ];
-}
-
-export function generateWhatsappScripts(campaign, maxSafeHookBudget) {
-  const { productName, sellingPrice, openHours, dailyQuota, moodTrigger, locationNote } = campaign;
-  const priceText = `Rp ${Number(sellingPrice || 0).toLocaleString('id-ID')}`;
-  const bonusNominal = Math.max(1000, Math.floor(maxSafeHookBudget / 500) * 500);
-  const bonusText = `Rp ${bonusNominal.toLocaleString('id-ID')}`;
-
-  const openerMap = {
-    panas: `Cuaca hari ini terik banget ya... Tenggorokan rasanya butuh yang segar-segar dan dingin.`,
-    hujan: `Sore-sore adem gini paling pas ditemani camilan/hidangan yang baru matang dan bikin nagih.`,
-    baru_matang: `Alhamdulillah barusan banget selesai racik ${productName} batch hari ini-masih fresh banget!`,
-    po_acara: `Yang lagi nyiapin konsumsi acara, rapat kantor, atau kumpul keluarga minggu ini, merapat sebentar ya.`,
-  };
-
-  const statusWa = `${openerMap[moodTrigger] || openerMap.baru_matang}
-
-Hari ini saya cuma siapkan *${dailyQuota} porsi ${productName}* (${priceText}/porsi).
-Jam buka: *${openHours}*
-Lokasi: ${locationNote}
-
-Khusus yang keep lewat WA sebelum jam buka, dapat bonus/potongan senilai *${bonusText}* (selama kuota masih ada).
-
-Mau saya sisihkan berapa porsi sebelum habis? Balas chat ini aja ya 🙏`;
-
-  const japriLama = `Halo Kak, apa kabar? Semoga sehat & lancar terus aktivitasnya ya 😊
-
-Cuma mau kabari, hari ini *${productName}* favorit Kakak ready lagi nih (jam ${openHours}). Stok hari ini dibatasi *${dailyQuota} porsi* aja biar kualitasnya tetap terjaga.
-
-Khusus pelanggan yang pernah order sebelumnya, hari ini ada bonus hemat *${bonusText}* kalau mau sekalian titip buat sore ini. Mau disisihkan berapa porsi Kak?`;
-
-  const grupPenawaran = `*INFO KULINER / KONSUMSI SEKITAR* 🙏
-Izin berbagi info buat Bapak/Ibu yang butuh hidangan praktis tanpa ribet masak:
-
-✅ Menu: *${productName}* (Fresh dibuat harian)
-✅ Harga Satuan: *${priceText}* (Beli min. 5 porsi dapat potongan/bonus *${bonusText}*)
-✅ Jadwal Ready: *${openHours}*
-✅ Pengambilan: Ambil langsung di ${locationNote} (atau kirim kurir instan, ongkir ditanggung pemesan).
-
-Cocok buat suguhan tamu, makan siang kantor, atau acara keluarga. Pemesanan bisa langsung japri WA saya ya. Terima kasih!`;
-
-  return { statusWa, japriLama, grupPenawaran };
-}
