@@ -340,9 +340,6 @@ const formatRp = (num) => {
   return 'Rp ' + clean.toLocaleString('id-ID');
 };
 
-// ===========================================================================
-// REUSABLE CHATGPT GRATIS MENTOR & GENERATOR CARD
-// ===========================================================================
 function ChatGPTMentorCard({
   title,
   subtitle,
@@ -383,7 +380,6 @@ function ChatGPTMentorCard({
 
       {children}
 
-      {/* Primary Action Buttons First for Fast Access */}
       <div className="flex flex-wrap items-center gap-2.5 pt-1">
         <button
           type="button"
@@ -413,7 +409,6 @@ function ChatGPTMentorCard({
         </button>
       </div>
 
-      {/* Live Master Prompt Preview */}
       <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 sm:p-4 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -499,9 +494,6 @@ function ChatGPTMentorCard({
   );
 }
 
-// ===========================================================================
-// REUSABLE EDITABLE REFERENCE BOX COMPONENT
-// ===========================================================================
 function EditableReferenceBox({
   value,
   isCustomized,
@@ -644,9 +636,6 @@ function EditableReferenceBox({
   );
 }
 
-// ===========================================================================
-// EDITABLE PROFESSIONAL VIDEO IDEA CARD (STEP-BY-STEP + SCREEN TEXT + CAPTION)
-// ===========================================================================
 function EditableVideoCard({
   title,
   psychologyAngle,
@@ -705,7 +694,6 @@ function EditableVideoCard({
         )}
       </div>
 
-      {/* Step-by-Step Professional Production Guide */}
       <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2.5">
         <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F6E4A]">
           Langkah-Langkah Pembuatan Video (100% Tanpa Wajah &amp; Tanpa Musik):
@@ -846,12 +834,10 @@ export default function App() {
   const [toastMsg, setToastMsg] = useState('');
   const [showGlossary, setShowGlossary] = useState(false);
 
-  // Add Product inline state inside feature view
   const [isAddingProduct, setIsAddingProduct] = useState(false);
   const [newProductName, setNewProductName] = useState('');
   const [newProductCategory, setNewProductCategory] = useState('makanan');
 
-  // Swipe handling inside feature pages
   const touchStartX = useRef(null);
   const touchStartY = useRef(null);
 
@@ -943,16 +929,19 @@ export default function App() {
   };
 
   const openChatGPTWithPrompt = async (promptText) => {
-    const encoded = encodeURIComponent(promptText);
-    const fitsInUrl = encoded.length < 1850;
+    const cleanPrompt = promptText.trim();
+    const encoded = encodeURIComponent(cleanPrompt);
+    const fitsInUrl = encoded.length < 4000;
     await handleCopy(
-      promptText,
+      cleanPrompt,
       'chatgpt',
       fitsInUrl
-        ? 'Membuka ChatGPT Gratis dengan instruksi otomatis...'
-        : 'Instruksi disalin! Tinggal tempel (Ctrl+V) di tab ChatGPT Gratis.'
+        ? 'Membuka ChatGPT dengan instruksi otomatis...'
+        : 'Instruksi disalin! Tinggal tempel (Ctrl+V) di ChatGPT.'
     );
-    const url = fitsInUrl ? `https://chatgpt.com/?q=${encoded}` : 'https://chatgpt.com/';
+    const url = fitsInUrl
+      ? `https://chatgpt.com/?q=${encoded}`
+      : 'https://chatgpt.com/';
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -1021,7 +1010,6 @@ export default function App() {
     setCodeInput('');
   };
 
-  // Active product, category profile, & custom text helpers
   const activeProduct =
     userData.products.find((p) => p.id === userData.activeProductId) ||
     userData.products[0];
@@ -1168,7 +1156,6 @@ export default function App() {
     showToast('Produk dihapus.');
   };
 
-  // Core Unit Economics Math
   const sellingPrice = Math.max(0, Number(activeProduct.sellingPrice) || 0);
   const hpp = Math.max(0, Number(activeProduct.hpp) || 0);
   const dailyTargetOmzet = Math.max(0, Number(activeProduct.dailyTargetOmzet) || 0);
@@ -1186,7 +1173,6 @@ export default function App() {
     dailyGrossProfit > 0 ? Math.floor(dailyGrossProfit * 0.4) : 0;
   const isMarginHealthy = grossProfitPerUnit > 0;
 
-  // Touch swipe handlers
   const handleTouchStart = (e) => {
     if (
       e.target &&
@@ -1218,9 +1204,6 @@ export default function App() {
     }
   };
 
-  // =========================================================================
-  // AUTH SCREEN
-  // =========================================================================
   if (!sessionEmail) {
     return (
       <div className="min-h-screen bg-[#F6F8F7] flex flex-col justify-between px-4 py-8">
@@ -1332,9 +1315,6 @@ export default function App() {
     );
   }
 
-  // =========================================================================
-  // DYNAMIC REFERENCE CONTENT (ADAPTED TO PRODUCT CATEGORY + CUSTOM OVERRIDES)
-  // =========================================================================
   const mainBenefitHeadline = cat.benefitPhrase.split(',')[0].trim().toUpperCase();
 
   const tacticsList = [
@@ -1415,7 +1395,6 @@ Buatkan 3 variasi pesan WhatsApp siap kirim yang cerdas dan persuasif untuk situ
 3. Teks penawaran sopan untuk grup WA komplek/RT/kantor`;
   const resolvedWaPrompt = resolveText('prompt-wa', defaultWaPrompt);
 
-  // Stamp Card Simulator Math
   const stampX = Math.max(3, Math.min(15, Number(activeProduct.stampBuyCount) || 6));
   const stampTotalRevenue = sellingPrice * stampX;
   const stampTotalHpp = hpp * (stampX + 1);
@@ -1428,7 +1407,6 @@ Buatkan 3 variasi pesan WhatsApp siap kirim yang cerdas dan persuasif untuk situ
   const defaultStampRulesText = `KARTU PELANGGAN SETIA — ${activeProduct.name.toUpperCase()}\nBeli ${stampX} ${cat.unit} (${formatRp(sellingPrice)}/${cat.unit}), GRATIS 1 ${cat.unit} di kunjungan ke-${stampX + 1}!\nSyarat: 1 stempel per transaksi • Berlaku untuk pembelian langsung di lapak maupun pesan via WA.`;
   const resolvedStampRulesText = resolveText('stamp-rules', defaultStampRulesText);
 
-  // Video 7 Detik Scenarios (Professional Step-by-Step Production, No Voiceover)
   const shortLocation = activeProduct.locationType.split('/')[0].trim();
   const formattedUnitPrice = formatRp(sellingPrice);
   const defaultVideoScenarios = [
@@ -1472,29 +1450,20 @@ Buatkan 3 variasi pesan WhatsApp siap kirim yang cerdas dan persuasif untuk situ
     }
   ];
 
-  // Video 7 Detik Master Prompt for ChatGPT Gratis
-  const defaultVideoPrompt = `Bertindaklah sebagai Sutradara Konten Video Pendek Komersial (Reels / TikTok / Status WA) & Pakar Pemasaran UMKM Lokal. Berikan ide video promosi yang profesional, berbobot, dan efektif menarik pembeli di sekitar lokasi jualan, lengkap dengan panduan langkah demi langkah cara pembuatannya menggunakan bahasa sederhana yang mudah dipahami pemula.
+  const defaultVideoPrompt = `Sutradara Konten Video Pendek UMKM: buatkan 3 ide video promosi 7 detik yang profesional, 100% tanpa wajah (fokus tangan & detail produk), dan tanpa musik latar, pakai bahasa sederhana.
 
-DATA PRODUK & LAPAK SAYA:
-- Nama Produk: ${activeProduct.name}
-- Jenis / Kategori Produk: ${cat.label} (satuan: ${cat.unit})
-- Harga Jual: ${formatRp(sellingPrice)}/${cat.unit}
-- Batas Aman Promo: maksimal ${formatRp(maxPromoPerUnit)}/${cat.unit}
-- Keunggulan Utama: ${cat.benefitPhrase}
-- Lokasi Lapak: ${activeProduct.locationType}
-- Fokus Konsep Video yang Diinginkan: ${activeProduct.videoGoal}
+DATA PRODUK:
+- Produk: ${activeProduct.name} (${cat.label}, satuan ${cat.unit})
+- Harga: ${formatRp(sellingPrice)}/${cat.unit} | Batas Promo: maks ${formatRp(maxPromoPerUnit)}
+- Keunggulan: ${cat.benefitPhrase}
+- Lokasi: ${activeProduct.locationType}
+- Fokus Video: ${activeProduct.videoGoal}
 
-ATURAN WAJIB PRODUKSI VIDEO:
-- Durasi singkat 7 detik, 100% TANPA tampil wajah (hanya POV tangan, detail tekstur/kemasan produk, dan suasana lapak yang bersih).
-- TANPA musik latar (BGM) dan TANPA narasi voiceover rumit—cukup visual kuat, teks headline besar yang mudah dibaca di layar, dan suara asli produk saat direkam.
-
-Tolong buatkan untuk saya:
-1. 3 Ide Video Promosi Profesional (7 Detik) yang paling ampuh menarik perhatian pembeli untuk produk ${cat.label} di atas.
-2. Panduan langkah demi langkah cara membuatnya per detik (Persiapan Cahaya & Sudut Kamera, Detik 0–2 Hook Visual, Detik 3–5 Bukti Kualitas, Detik 6–7 Penutup Harga & Ajakan Beli).
-3. Teks headline singkat yang wajib ditulis di layar video (maksimal 6 kata per layar) + Caption lokal siap posting.`;
+Tulis lengkap per ide:
+1. Konsep video & langkah pembuatan (Persiapan Cahaya, Detik 0–2 Hook, Detik 3–5 Bukti Kualitas, Detik 6–7 Penutup Harga).
+2. Teks besar di layar (maks 6 kata) + Caption lokal siap posting.`;
   const resolvedVideoPrompt = resolveText('prompt-video', defaultVideoPrompt);
 
-  // Daily 5 Checklists (Category-Aware)
   const dailyChecklistLabels = [
     `Papan nama / harga "${activeProduct.name} — ${formatRp(sellingPrice)}/${cat.unit}" sudah terpasang jelas terbaca dari jalan.`,
     'Area depan lapak bersih, terang, dan tidak terhalang barang yang menutupi pandangan pembeli.',
@@ -1503,55 +1472,43 @@ Tolong buatkan untuk saya:
     `Stok produk (${cat.freshState}) & kemasan siap pakai untuk mengejar target ${targetUnitsPerDay} ${cat.unit} hari ini.`
   ];
 
-  // Master Prompt Mentor Pakar Marketing (ChatGPT Gratis)
-  const defaultMasterAssistantPrompt = `Bertindaklah sebagai Mentor Pakar Marketing UMKM & Konsultan Penjualan Lapangan yang sangat berpengalaman, cerdas, jujur, dan solutif. Gunakan bahasa sehari-hari yang mudah dipahami pedagang (tanpa istilah teori rumit), dan berikan solusi yang realistis sesuai karakter produk ${cat.label}.
+  const defaultMasterAssistantPrompt = `Mentor Pakar Marketing UMKM: bantu atasi masalah lapak saya dengan solusi lapangan yang cerdas, bahasa sederhana, & anti-boncos.
 
-DATA LAPAK SAYA SAAT INI:
-- Nama Produk: ${activeProduct.name}
-- Jenis / Kategori Produk: ${cat.label} (satuan: ${cat.unit})
-- Harga Jual: ${formatRp(sellingPrice)}/${cat.unit} | HPP (Modal Bahan & Kemasan): ${formatRp(hpp)}/${cat.unit}
-- Laba Kotor per ${cat.unitCap}: ${formatRp(grossProfitPerUnit)} (${marginPercent}%)
-- Target Omzet Harian: ${formatRp(dailyTargetOmzet)} (${targetUnitsPerDay} ${cat.unit}/hari)
-- Batas AMAN Biaya Promo (Maks 40% laba kotor): ${formatRp(maxPromoPerUnit)}/${cat.unit} atau ${formatRp(maxPromoDaily)}/hari
-- Lokasi Lapak: ${activeProduct.locationType}
+DATA LAPAK:
+- Produk: ${activeProduct.name} (${cat.label}, satuan ${cat.unit})
+- Harga Jual: ${formatRp(sellingPrice)} | HPP: ${formatRp(hpp)} | Laba Kotor: ${formatRp(grossProfitPerUnit)} (${marginPercent}%)
+- Target Harian: ${formatRp(dailyTargetOmzet)} (${targetUnitsPerDay} ${cat.unit})
+- Batas Aman Promo (Maks 40%): ${formatRp(maxPromoPerUnit)}/${cat.unit}
+- Lokasi: ${activeProduct.locationType}
 
-MASALAH / KENDALA UTAMA YANG SEDANG SAYA HADAPI:
+MASALAH UTAMA SAYA:
 "${activeProduct.merchantProblem}"
 
-Sebagai mentor marketing saya, tolong berikan:
-1. Diagnosa Akar Masalah: Apa penyebab paling masuk akal mengapa masalah ini terjadi pada penjualan ${cat.label} di lapangan?
-2. 3 Solusi Marketing Cerdas & Realistis: Langkah perbaikan nyata yang langsung bisa saya kerjakan hari ini dengan modal promo maksimal ${formatRp(maxPromoPerUnit)}/transaksi (anti-boncos).
-3. Contoh Kalimat Penawaran / Skrip Lapangan siap pakai (yang natural untuk ${cat.label}) guna membalikkan keadaan dan mengejar target ${targetUnitsPerDay} ${cat.unit}/hari.`;
+Berikan:
+1. Akar masalah paling mungkin di lapangan.
+2. 3 solusi praktis yang bisa langsung dikerjakan hari ini dengan biaya promo maks ${formatRp(maxPromoPerUnit)}/transaksi.
+3. Contoh kalimat penawaran siap pakai yang natural untuk ${cat.label}.`;
   const resolvedMasterAssistantPrompt = resolveText(
     'prompt-master',
     defaultMasterAssistantPrompt
   );
 
-  // Banner Studio Direct ChatGPT Image Generation Prompt (Professional, Realistic, Simple, Elegant)
   const b = activeProduct.banner;
-  const defaultBannerAIPrompt = `Buatkan gambar poster/banner promosi komersial yang PROFESIONAL, FOTOREALISTIS, SIMPLE, dan ELEGAN untuk usaha UMKM lokal.
+  const defaultBannerAIPrompt = `Buatkan gambar banner promosi komersial yang PROFESIONAL, FOTOREALISTIS, SIMPLE, dan ELEGAN untuk UMKM.
 
-SPESIFIKASI DESAIN & VISUAL:
-- Format / Rasio Gambar: ${b.aspectRatio}
-- Gaya Visual: ${b.aiStyle}. Desain editorial modern yang bersih, berkelas, memiliki ruang kosong (whitespace) yang lega, tata letak simetris yang rapi, serta tipografi sans-serif tegas yang sangat mudah dibaca dari jarak jauh.
-- Foto Produk Utama (FOTOREALISTIS): Tampilkan foto studio komersial beresolusi tinggi yang tampak nyata (realistic commercial photography) dari produk "${activeProduct.name}" (kategori: ${cat.label}) di bagian tengah dengan pencahayaan studio lembut, bayangan alami yang halus, dan detail tekstur produk yang menggugah selera/menarik (100% TANPA wajah manusia).
+DESAIN & VISUAL:
+- Ukuran/Rasio: ${b.aspectRatio}
+- Gaya: ${b.aiStyle}. Layout bersih, whitespace lega, tipografi sans-serif tegas mudah dibaca dari jauh, tanpa kartun/stiker norak.
+- Foto Utama: Foto studio komersial realistis produk "${activeProduct.name}" (${cat.label}) di tengah dengan pencahayaan lembut & bayangan alami (100% tanpa wajah).
 
-TEKS YANG WAJIB TERCANTUM RAPI DI DALAM GAMBAR BANNER (gunakan ejaan Bahasa Indonesia yang persis dan jelas):
-1. Nama Brand / Lapak di bagian paling atas (kecil & elegan): "${b.shopName.toUpperCase()}"
-2. Headline Utama (besar, tebal, paling menonjol): "${b.headline.toUpperCase()}"
-3. Sub-judul Penawaran Singkat: "${b.offerText}"
-4. Kotak Harga Bersih & Kontras:
-   - Harga Normal (dicoret tipis): "${formatRp(b.normalPrice)}"
-   - Harga Promo Utama (sangat besar & mencolok): "${formatRp(b.promoPrice)} / ${cat.unit}"
-5. Bagian Paling Bawah (Footer Banner rapi): "${b.contactInfo} • Area ${shortLocation}"
-
-LARANGAN DESAIN:
-- Jangan gunakan ilustrasi kartun murahan, jangan gunakan stiker warna-warni yang norak, jangan bertumpuk/ramai, dan pastikan seluruh tulisan tajam serta mudah terbaca.`;
+TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
+- Atas (kecil elegan): "${b.shopName.toUpperCase()}"
+- Headline Utama (besar tebal): "${b.headline.toUpperCase()}"
+- Sub-judul: "${b.offerText}"
+- Harga Coret: "${formatRp(b.normalPrice)}" | Harga Promo Utama (besar): "${formatRp(b.promoPrice)} / ${cat.unit}"
+- Bawah (Footer): "${b.contactInfo} • ${shortLocation}"`;
   const resolvedBannerAIPrompt = resolveText('prompt-banner', defaultBannerAIPrompt);
 
-  // =========================================================================
-  // RENDER FEATURE DETAIL PAGES (1 - 7)
-  // =========================================================================
   const currentFeature =
     activeFeatureIndex !== null ? FEATURES[activeFeatureIndex] : null;
 
@@ -1559,9 +1516,6 @@ LARANGAN DESAIN:
     if (!currentFeature) return null;
 
     switch (currentFeature.id) {
-      // ---------------------------------------------------------------------
-      // FEATURE 1: DATA LAPAK & KUNCI MARGIN UMPAN
-      // ---------------------------------------------------------------------
       case 'margin':
         return (
           <div className="space-y-6">
@@ -1713,9 +1667,6 @@ LARANGAN DESAIN:
           </div>
         );
 
-      // ---------------------------------------------------------------------
-      // FEATURE 2: MAGNET LAPAK & PAPAN RAMAI (+ EDITABLE + CHATGPT GRATIS)
-      // ---------------------------------------------------------------------
       case 'magnet':
         return (
           <div className="space-y-6">
@@ -1824,9 +1775,6 @@ LARANGAN DESAIN:
           </div>
         );
 
-      // ---------------------------------------------------------------------
-      // FEATURE 3: GENERATOR 3 SKRIP WA LARIS (+ EDITABLE + CHATGPT GRATIS)
-      // ---------------------------------------------------------------------
       case 'wa':
         return (
           <div className="space-y-6">
@@ -1921,9 +1869,6 @@ LARANGAN DESAIN:
           </div>
         );
 
-      // ---------------------------------------------------------------------
-      // FEATURE 4: SIMULATOR KARTU STEMPEL REPEAT ORDER
-      // ---------------------------------------------------------------------
       case 'stamp':
         return (
           <div className="space-y-6">
@@ -2027,9 +1972,6 @@ LARANGAN DESAIN:
           </div>
         );
 
-      // ---------------------------------------------------------------------
-      // FEATURE 5: IDE VIDEO PROMOSI PROFESIONAL & LANGKAH PEMBUATAN (+ GPT)
-      // ---------------------------------------------------------------------
       case 'video':
         return (
           <div className="space-y-6">
@@ -2069,7 +2011,6 @@ LARANGAN DESAIN:
               })}
             </div>
 
-            {/* Kembangkan Ide Video Promosi Profesional di ChatGPT Gratis */}
             <ChatGPTMentorCard
               title="Kembangkan Ide Video Promosi di ChatGPT Gratis"
               subtitle={`Pilih fokus video yang diinginkan untuk "${activeProduct.name}" (${cat.label}), lalu klik tombol di bawah untuk mendapatkan ide video promosi profesional baru beserta langkah pembuatannya.`}
@@ -2102,9 +2043,6 @@ LARANGAN DESAIN:
           </div>
         );
 
-      // ---------------------------------------------------------------------
-      // FEATURE 6: CEKLIS HARIAN & MENTOR MARKETING CHATGPT GRATIS
-      // ---------------------------------------------------------------------
       case 'checklist': {
         const completedCount = activeProduct.checklist.filter(Boolean).length;
         return (
@@ -2235,13 +2173,9 @@ LARANGAN DESAIN:
         );
       }
 
-      // ---------------------------------------------------------------------
-      // FEATURE 7: STUDIO BANNER AI (LANGSUNG KE CHATGPT GRATIS)
-      // ---------------------------------------------------------------------
       case 'banner':
         return (
           <div className="space-y-6">
-            {/* Step 1: Form Data Banner */}
             <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 sm:p-6 space-y-4">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F6E4A]">
@@ -2376,7 +2310,6 @@ LARANGAN DESAIN:
               </div>
             </div>
 
-            {/* Step 2: Langsung Lanjut Generate Gambar di ChatGPT Gratis */}
             <ChatGPTMentorCard
               title="Langkah 2 • Generate Gambar Banner di ChatGPT Gratis"
               subtitle="Seluruh isian form di atas sudah dirangkai otomatis menjadi instruksi desain banner komersial yang fotorealistis, simple, dan elegan. Klik tombol di bawah untuk langsung membuat gambarnya di ChatGPT Gratis."
@@ -2397,9 +2330,6 @@ LARANGAN DESAIN:
     }
   };
 
-  // =========================================================================
-  // MAIN APPLICATION SHELL
-  // =========================================================================
   return (
     <div className="min-h-screen bg-[#F6F8F7] flex flex-col justify-between">
       {toastMsg && (
@@ -2443,7 +2373,6 @@ LARANGAN DESAIN:
         </div>
       )}
 
-      {/* Top Header */}
       <header className="bg-white border-b border-[#E2E8F0] sticky top-0 z-30">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <button
@@ -2491,14 +2420,12 @@ LARANGAN DESAIN:
         </div>
       </header>
 
-      {/* Main Content */}
       <main
         className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
         {activeFeatureIndex === null ? (
-          /* HOME SCREEN: FEATURE CARDS ONLY */
           <div className="space-y-6">
             <div className="border-b border-[#E2E8F0] pb-4">
               <h1 className="font-heading text-xl sm:text-2xl font-extrabold text-[#0F172A]">
@@ -2552,9 +2479,7 @@ LARANGAN DESAIN:
             </div>
           </div>
         ) : (
-          /* FEATURE WORKSPACE VIEW */
           <div className="space-y-5">
-            {/* Top Feature Navigation Bar */}
             <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
@@ -2596,7 +2521,6 @@ LARANGAN DESAIN:
               </div>
             </div>
 
-            {/* Multi-Product Switcher Bar */}
             <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                 <div className="flex items-center gap-2">
@@ -2698,7 +2622,6 @@ LARANGAN DESAIN:
               </div>
             </div>
 
-            {/* Feature Header */}
             <div className="pt-1">
               <span className="text-xs font-bold uppercase tracking-wider text-[#0F6E4A]">
                 Fitur {currentFeature.number} dari {FEATURES.length} • {currentFeature.badge}
@@ -2711,10 +2634,8 @@ LARANGAN DESAIN:
               </p>
             </div>
 
-            {/* Active Feature Content */}
             {renderFeatureBody()}
 
-            {/* Bottom Navigation */}
             <div className="pt-4 flex items-center justify-between gap-3 border-t border-[#E2E8F0]">
               <button
                 type="button"
@@ -2743,7 +2664,6 @@ LARANGAN DESAIN:
         )}
       </main>
 
-      {/* Footer */}
       <footer className="bg-white border-t border-[#E2E8F0] mt-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
           <div>
