@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Store,
-  Calculator,
+  SlidersHorizontal,
   Megaphone,
   MessageCircle,
-  Award,
+  BarChart3,
+  TrendingUp,
+  TrendingDown,
   Video,
   CheckSquare,
   LayoutTemplate,
@@ -19,8 +21,6 @@ import {
   Sparkles,
   LogOut,
   Lock,
-  AlertTriangle,
-  ShieldCheck,
   RefreshCw,
   BookOpen,
   X,
@@ -192,19 +192,43 @@ const LOCATION_OPTIONS = [
   'Lapak Rumahan / Pre-Order WhatsApp'
 ];
 
+const TREND_OPTIONS = [
+  'Mulai Ramai & Ada Kenaikan Pembeli',
+  'Stabil / Jalan di Tempat (Segitu-segitu Saja)',
+  'Mengalami Penurunan Pembeli / Terasa Sepi',
+  'Naik Turun Tidak Menentu (Ramai di Awal, Sepi Kemudian)'
+];
+
+const GROWTH_PRESETS = [
+  'Sudah punya pelanggan tetap yang repeat order',
+  'Produk banyak dipuji enak / berkualitas',
+  'Lokasi cukup strategis & mudah dilihat',
+  'Pelayanan cepat & kemasan sudah rapi',
+  'Mulai rutin posting di Status WA / medsos'
+];
+
+const DECLINE_PRESETS = [
+  'Orang lewat jarang yang berhenti mampir',
+  'Banyak tanya harga tapi batal beli',
+  'Pembeli lama jarang pesan ulang lagi',
+  'Kalah ramai dibanding pesaing sekitar',
+  'Promosi WA / medsos masih sepi respon',
+  'Jam tertentu lapak sangat sepi pengunjung'
+];
+
 const COMMON_MERCHANT_PROBLEMS = [
   'Lapak sudah buka dan lokasi cukup ramai lalu-lalang, tapi orang lewat jarang yang berhenti mampir.',
   'Banyak calon pembeli yang tanya harga atau lihat-lihat saja, tapi ujungnya batal beli.',
   'Ada pesaing di sekitar yang menjual produk mirip dengan harga jauh lebih murah.',
   'Pembeli hanya datang sekali coba dan belum mau melakukan repeat order (beli ulang).',
-  'Promosi di status WA dan medsos sepi respon, bingung cara menarik pembeli baru tanpa boncos.'
+  'Promosi di status WA dan medsos sepi respon, bingung cara menarik pembeli baru.'
 ];
 
 const VIDEO_GOAL_OPTIONS = [
   'Hook Masalah & Solusi (Bikin penonton merasa "Ini yang aku cari!")',
   'Demo Detail & Bukti Kualitas Produk (Close-up tangan tanpa wajah)',
   'Suasana Lapak, Patokan Lokasi & Stok Ready Hari Ini',
-  'Bukti Pesanan / Repeat Order Pelanggan Sekitar'
+  'Bukti Pesanan Siap Kirim & Kepercayaan Pelanggan Sekitar'
 ];
 
 const BANNER_RATIO_OPTIONS = [
@@ -215,12 +239,12 @@ const BANNER_RATIO_OPTIONS = [
 
 const FEATURES = [
   {
-    id: 'margin',
+    id: 'data',
     number: 1,
-    title: 'Data Lapak & Kunci Margin',
-    shortDesc: 'Pilih jenis produk, hitung HPP, target omzet, & kunci plafon aman promo maks 40%.',
-    icon: Calculator,
-    badge: 'Fondasi Anti-Boncos'
+    title: 'Data Lapak & Produk',
+    shortDesc: 'Atur jenis produk, harga jual, lokasi lapak, & keunggulan untuk seluruh materi promosi.',
+    icon: SlidersHorizontal,
+    badge: 'Profil Promosi'
   },
   {
     id: 'magnet',
@@ -239,12 +263,12 @@ const FEATURES = [
     badge: 'Closing Harian'
   },
   {
-    id: 'stamp',
+    id: 'analysis',
     number: 4,
-    title: 'Simulator Kartu Stempel',
-    shortDesc: 'Uji skema Beli X Gratis 1 dengan indikator laba aman agar tidak tekor.',
-    icon: Award,
-    badge: 'Repeat Order'
+    title: 'Analisa Perkembangan & Penurunan',
+    shortDesc: 'Evaluasi kemajuan vs penurunan usaha Anda lalu dapatkan solusi lengkap lewat ChatGPT Gratis.',
+    icon: BarChart3,
+    badge: 'Evaluasi & Solusi'
   },
   {
     id: 'video',
@@ -274,24 +298,24 @@ const FEATURES = [
 
 const GLOSSARY_ITEMS = [
   {
-    term: 'HPP (Harga Pokok Penjualan)',
-    desc: 'Total biaya bahan baku + kemasan yang habis dipakai untuk membuat 1 satuan produk siap jual (1 porsi, cup, bungkus, botol, atau pcs).'
+    term: 'Hook Visual 2 Detik',
+    desc: 'Gerakan pembuka di 2 detik pertama video atau kalimat besar di papan lapak yang membuat orang lewat langsung menoleh dan penasaran.'
   },
   {
-    term: 'Laba Kotor per Satuan',
-    desc: 'Selisih antara Harga Jual dikurangi HPP. Uang inilah yang dipakai untuk biaya operasional, promo, dan keuntungan bersih.'
+    term: 'Upsell 5 Detik di Kasir',
+    desc: 'Penawaran ramah saat pembeli sedang membayar agar mereka tertarik menambah 1 satuan lagi (misalnya untuk keluarga atau stok di rumah).'
   },
   {
-    term: 'Plafon Aman Promo (Maks 40%)',
-    desc: 'Batas maksimal uang yang boleh dikorbankan untuk bonus, diskon, atau kartu stempel (maksimal 40% dari laba kotor) agar lapak ramai tanpa merugi.'
+    term: 'Simbiosis Titik Ramai',
+    desc: 'Strategi menjemput bola ke tempat orang sudah berkumpul di sekitar lapak (bengkel, cuci motor, sekolah, kantor, atau komplek) lewat layanan antar cepat.'
   },
   {
     term: 'Video Promosi 7 Detik (Tanpa Wajah)',
-    desc: 'Video singkat yang fokus menampilkan detail produk dan gerakan tangan (POV) dengan pencahayaan terang serta teks besar di layar agar menarik pembeli sekitar.'
+    desc: 'Video singkat yang fokus menampilkan detail produk dan gerakan tangan (POV) dengan pencahayaan terang serta teks besar di layar.'
   },
   {
-    term: 'Repeat Order (Kartu Stempel)',
-    desc: 'Strategi membuat pembeli yang sudah pernah mampir kembali lagi berkali-kali demi mengejar hadiah pada kunjungan ke-X.'
+    term: 'Analisa Perkembangan & Penurunan',
+    desc: 'Kebiasaan mengevaluasi hal apa yang sudah berjalan baik untuk dipertahankan, dan bagian mana yang menurun agar segera diperbaiki strateginya.'
   }
 ];
 
@@ -306,14 +330,19 @@ const createDefaultProduct = (
     name,
     category: cat.id,
     sellingPrice: 8000,
-    hpp: 3500,
-    dailyTargetOmzet: 320000,
+    promoDiscount: 2000,
+    uniqueAdvantage: cat.benefitPhrase,
     locationType: LOCATION_OPTIONS[0],
     selectedTactic: 0,
     waPhone: '',
     waScenario: 'Waktu puncak keramaian & jam pulang aktivitas',
     videoGoal: VIDEO_GOAL_OPTIONS[0],
-    stampBuyCount: 6,
+    businessTrend: TREND_OPTIONS[1],
+    businessGrowth:
+      'Sudah ada beberapa pelanggan tetap yang repeat order, dan kualitas produk banyak dipuji pembeli.',
+    businessDecline:
+      'Orang lewat depan lapak masih jarang yang berhenti mampir, dan promosi di Status WA belum banyak yang merespon.',
+    businessNotes: '',
     checklist: [false, false, false, false, false],
     merchantProblem: COMMON_MERCHANT_PROBLEMS[0],
     customTexts: {},
@@ -340,6 +369,16 @@ const formatRp = (num) => {
   return 'Rp ' + clean.toLocaleString('id-ID');
 };
 
+const buildChatGptUrl = (promptText) => {
+  const singleLine = promptText
+    .replace(/\r?\n+/g, ' | ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  const safeText =
+    singleLine.length > 820 ? singleLine.slice(0, 817) + '...' : singleLine;
+  return `https://chatgpt.com/?prompt=${encodeURIComponent(safeText)}`;
+};
+
 function ChatGPTMentorCard({
   title,
   subtitle,
@@ -348,7 +387,7 @@ function ChatGPTMentorCard({
   isCustomized,
   onSavePrompt,
   onResetPrompt,
-  onOpenChatGPT,
+  onSyncCopyPrompt,
   onCopyPrompt,
   isCopied,
   children
@@ -361,6 +400,8 @@ function ChatGPTMentorCard({
       setDraftPrompt(promptValue);
     }
   }, [promptValue, isEditingPrompt]);
+
+  const chatGptHref = buildChatGptUrl(promptValue);
 
   return (
     <div className="bg-white rounded-2xl border border-[#0F6E4A]/35 shadow-sm p-5 sm:p-6 space-y-4">
@@ -380,33 +421,43 @@ function ChatGPTMentorCard({
 
       {children}
 
-      <div className="flex flex-wrap items-center gap-2.5 pt-1">
-        <button
-          type="button"
-          onClick={() => onOpenChatGPT(promptValue)}
-          className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#0F6E4A] hover:bg-[#0B5337] text-white text-xs sm:text-sm font-bold transition shadow-sm"
-        >
-          <ExternalLink className="w-4 h-4" />
-          <span>{buttonLabel}</span>
-        </button>
+      <div className="space-y-2 pt-1">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <a
+            href={chatGptHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => onSyncCopyPrompt(promptValue)}
+            className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#0F6E4A] hover:bg-[#0B5337] text-white text-xs sm:text-sm font-bold transition shadow-sm"
+          >
+            <ExternalLink className="w-4 h-4" />
+            <span>{buttonLabel}</span>
+          </a>
 
-        <button
-          type="button"
-          onClick={() => onCopyPrompt(promptValue)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#0F6E4A] text-xs font-semibold text-[#334155] transition"
-        >
-          {isCopied ? (
-            <>
-              <Check className="w-3.5 h-3.5 text-[#0F6E4A]" />
-              <span className="text-[#0F6E4A]">Prompt Tersalin</span>
-            </>
-          ) : (
-            <>
-              <Copy className="w-3.5 h-3.5 text-[#0F6E4A]" />
-              <span>Salin Prompt Saja</span>
-            </>
-          )}
-        </button>
+          <button
+            type="button"
+            onClick={() => onCopyPrompt(promptValue)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] hover:border-[#0F6E4A] text-xs font-semibold text-[#334155] transition"
+          >
+            {isCopied ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-[#0F6E4A]" />
+                <span className="text-[#0F6E4A]">Prompt Tersalin</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3.5 h-3.5 text-[#0F6E4A]" />
+                <span>Salin Prompt Saja</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        <p className="text-[11px] text-[#64748B] leading-relaxed">
+          Instruksi otomatis terisi di kotak chat ChatGPT (pastikan sudah login di{' '}
+          <span className="font-semibold text-[#334155]">chatgpt.com</span> pada browser ini — jika belum terkirim otomatis, klik ikon panah kirim atau tekan{' '}
+          <span className="font-semibold text-[#334155]">Ctrl+V</span>).
+        </p>
       </div>
 
       <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 sm:p-4 space-y-2.5">
@@ -867,7 +918,14 @@ export default function App() {
               ...base,
               ...p,
               category: catId,
+              uniqueAdvantage: p.uniqueAdvantage || base.uniqueAdvantage,
+              promoDiscount:
+                typeof p.promoDiscount === 'number' ? p.promoDiscount : base.promoDiscount,
               videoGoal: p.videoGoal || VIDEO_GOAL_OPTIONS[0],
+              businessTrend: p.businessTrend || TREND_OPTIONS[1],
+              businessGrowth: p.businessGrowth || base.businessGrowth,
+              businessDecline: p.businessDecline || base.businessDecline,
+              businessNotes: p.businessNotes || '',
               merchantProblem: p.merchantProblem || COMMON_MERCHANT_PROBLEMS[0],
               customTexts: p.customTexts && typeof p.customTexts === 'object' ? p.customTexts : {},
               banner: {
@@ -909,40 +967,32 @@ export default function App() {
     setToastMsg(msg);
     setTimeout(() => {
       setToastMsg((prev) => (prev === msg ? '' : prev));
-    }, 4200);
+    }, 4500);
   };
 
-  const handleCopy = async (text, id = 'copy', customToast = 'Teks berhasil disalin ke clipboard!') => {
+  const syncCopyToClipboard = (text) => {
     try {
-      await navigator.clipboard.writeText(text);
-    } catch {
       const ta = document.createElement('textarea');
       ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
+    } catch {
+      // ignore fallback errors
     }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  };
+
+  const handleCopy = (text, id = 'copy', customToast = 'Teks berhasil disalin ke clipboard!') => {
+    syncCopyToClipboard(text);
     setCopiedId(id);
     showToast(customToast);
     setTimeout(() => setCopiedId(''), 2600);
-  };
-
-  const openChatGPTWithPrompt = async (promptText) => {
-    const cleanPrompt = promptText.trim();
-    const encoded = encodeURIComponent(cleanPrompt);
-    const fitsInUrl = encoded.length < 4000;
-    await handleCopy(
-      cleanPrompt,
-      'chatgpt',
-      fitsInUrl
-        ? 'Membuka ChatGPT dengan instruksi otomatis...'
-        : 'Instruksi disalin! Tinggal tempel (Ctrl+V) di ChatGPT.'
-    );
-    const url = fitsInUrl
-      ? `https://chatgpt.com/?q=${encoded}`
-      : 'https://chatgpt.com/';
-    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleAuthSubmit = (e) => {
@@ -1029,6 +1079,9 @@ export default function App() {
   const handleCategoryChange = (newCatId) => {
     const nextCat = PRODUCT_CATEGORIES[newCatId] || PRODUCT_CATEGORIES.makanan;
     const prevCat = PRODUCT_CATEGORIES[activeProduct.category] || PRODUCT_CATEGORIES.makanan;
+    const shouldUpdateAdvantage =
+      !activeProduct.uniqueAdvantage ||
+      activeProduct.uniqueAdvantage === prevCat.benefitPhrase;
     const shouldUpdateBannerHeadline =
       !activeProduct.banner.headline ||
       activeProduct.banner.headline === prevCat.bannerHeadline;
@@ -1038,6 +1091,9 @@ export default function App() {
 
     updateActiveProduct({
       category: nextCat.id,
+      uniqueAdvantage: shouldUpdateAdvantage
+        ? nextCat.benefitPhrase
+        : activeProduct.uniqueAdvantage,
       banner: {
         ...activeProduct.banner,
         headline: shouldUpdateBannerHeadline
@@ -1075,6 +1131,30 @@ export default function App() {
     delete nextCustom[key];
     updateActiveProduct({ customTexts: nextCustom });
     showToast('Dikembalikan ke teks otomatis bawaan.');
+  };
+
+  const handleAnalysisFieldChange = (patch) => {
+    const nextCustom = { ...(activeProduct.customTexts || {}) };
+    delete nextCustom['prompt-analysis'];
+    updateActiveProduct({
+      ...patch,
+      customTexts: nextCustom
+    });
+  };
+
+  const appendPresetItem = (fieldName, currentText, presetItem) => {
+    const cleanCurrent = (currentText || '').trim();
+    if (cleanCurrent.toLowerCase().includes(presetItem.toLowerCase())) {
+      showToast('Poin tersebut sudah ada di dalam catatan.');
+      return;
+    }
+    const separator = cleanCurrent
+      ? cleanCurrent.endsWith('.') || cleanCurrent.endsWith(',')
+        ? ' '
+        : ', '
+      : '';
+    const updated = `${cleanCurrent}${separator}${presetItem}.`;
+    handleAnalysisFieldChange({ [fieldName]: updated });
   };
 
   const handleMerchantProblemChange = (newProblem) => {
@@ -1157,21 +1237,9 @@ export default function App() {
   };
 
   const sellingPrice = Math.max(0, Number(activeProduct.sellingPrice) || 0);
-  const hpp = Math.max(0, Number(activeProduct.hpp) || 0);
-  const dailyTargetOmzet = Math.max(0, Number(activeProduct.dailyTargetOmzet) || 0);
-
-  const grossProfitPerUnit = sellingPrice - hpp;
-  const marginPercent =
-    sellingPrice > 0 ? Math.round((grossProfitPerUnit / sellingPrice) * 100) : 0;
-  const targetUnitsPerDay =
-    sellingPrice > 0 ? Math.ceil(dailyTargetOmzet / sellingPrice) : 0;
-  const dailyGrossProfit = grossProfitPerUnit * targetUnitsPerDay;
-
-  const maxPromoPerUnit =
-    grossProfitPerUnit > 0 ? Math.floor(grossProfitPerUnit * 0.4) : 0;
-  const maxPromoDaily =
-    dailyGrossProfit > 0 ? Math.floor(dailyGrossProfit * 0.4) : 0;
-  const isMarginHealthy = grossProfitPerUnit > 0;
+  const promoDiscount = Math.max(0, Number(activeProduct.promoDiscount) || 0);
+  const advantageText =
+    (activeProduct.uniqueAdvantage || '').trim() || cat.benefitPhrase;
 
   const handleTouchStart = (e) => {
     if (
@@ -1217,7 +1285,7 @@ export default function App() {
               LARISPRO 2027
             </h1>
             <p className="text-sm text-[#475569] mt-1.5 leading-relaxed">
-              Aplikasi Praktis Pancing Keramaian Lapak, Kunci Margin Promo, &amp; Repeat Order UMKM
+              Aplikasi Praktis Promosi Lapak, Pancing Keramaian Pembeli, &amp; Analisa Pemasaran UMKM
             </p>
           </div>
 
@@ -1302,7 +1370,7 @@ export default function App() {
             </form>
 
             <div className="mt-5 pt-4 border-t border-[#F1F5F9] text-center text-xs text-[#64748B]">
-              Data produk, perhitungan margin, dan hasil edit kalimat tersimpan otomatis berdasarkan email.
+              Data produk, profil promosi, dan hasil edit kalimat tersimpan otomatis berdasarkan email.
             </div>
           </div>
         </div>
@@ -1315,97 +1383,77 @@ export default function App() {
     );
   }
 
-  const mainBenefitHeadline = cat.benefitPhrase.split(',')[0].trim().toUpperCase();
+  const mainBenefitHeadline = advantageText.split(',')[0].trim().toUpperCase();
+  const hasPromoDiscount = promoDiscount > 0;
 
   const tacticsList = [
     {
       title: '1. Taktik "Pancingan Beli 2 Lebih Hemat"',
-      desc: `Tawarkan harga normal ${formatRp(sellingPrice)} untuk 1 ${cat.unit}, atau potong maksimal ${formatRp(maxPromoPerUnit)} pada pembelian ke-2. Pembeli merasa untung, margin Anda tetap aman di atas 60%.`,
-      budgetNote: `Biaya promo terpakai: maks ${formatRp(maxPromoPerUnit)} / transaksi`
+      desc: hasPromoDiscount
+        ? `Tawarkan harga normal ${formatRp(sellingPrice)} untuk 1 ${cat.unit}, atau potong ${formatRp(promoDiscount)} pada pembelian ke-2. Pembeli merasa lebih hemat, omzet per transaksi langsung naik.`
+        : `Tawarkan harga normal ${formatRp(sellingPrice)} untuk 1 ${cat.unit}, atau berikan bonus pelengkap spesial pada pembelian ke-2 agar pembeli terdorong belanja lebih banyak.`,
+      budgetNote: hasPromoDiscount
+        ? `Potongan pancingan: ${formatRp(promoDiscount)} / transaksi`
+        : 'Tanpa potong harga — fokus bonus pelengkap'
     },
     {
       title: '2. Taktik "Bonus Pelengkap Biaya Rendah"',
-      desc: `Berikan tambahan pelengkap (${cat.complementExample}) senilai maksimal ${formatRp(maxPromoPerUnit)} bagi pembeli pertama sebelum jam ramai.`,
-      budgetNote: `Modal bonus dikunci maksimal ${formatRp(maxPromoPerUnit)}`
+      desc: `Berikan tambahan pelengkap (${cat.complementExample}) bagi pembeli pertama sebelum jam ramai agar mereka terkesan dan bercerita ke orang sekitar.`,
+      budgetNote: `Bonus: ${cat.complementExample}`
     },
     {
       title: '3. Taktik "Keramaian Visual 15 Menit Pertama"',
-      desc: `Tata stok ${activeProduct.name} rapi di depan meja/etalase dan layani 3–5 pembeli awal (tetangga/kenalan) dengan diskon khusus ${formatRp(maxPromoPerUnit)} agar lapak terlihat hidup dan mengundang orang lewat berhenti.`,
-      budgetNote: `Alokasi pancingan awal: ${formatRp(maxPromoPerUnit * 5)} untuk 5 pembeli`
+      desc: `Tata stok ${activeProduct.name} rapi di depan meja/etalase dan layani 3–5 pembeli awal (tetangga/kenalan) dengan pelayanan cepat agar lapak terlihat hidup dan mengundang orang lewat berhenti.`,
+      budgetNote: 'Fokus tampilan lapak aktif & ramai sejak buka'
     },
     {
       title: '4. Taktik "Simbiosis Titik Ramai Sekitar"',
       desc: `Sasar pelanggan yang sedang berada di area ${activeProduct.locationType.toLowerCase()} dengan pesan antar cepat tanpa minimum order untuk jarak dekat.`,
-      budgetNote: `Tanpa potong harga — fokus kecepatan & kemudahan`
+      budgetNote: 'Tanpa potong harga — fokus kecepatan & kemudahan'
     }
   ];
 
   const defaultSignboardSentences = [
     `"${activeProduct.name.toUpperCase()} — CUMA ${formatRp(sellingPrice)}/${cat.unit.toUpperCase()}! ${mainBenefitHeadline}, MAMPIR DULU!"`,
-    `"LAGI LEWAT? COBAIN ${activeProduct.name.toUpperCase()} HARI INI — BELI 2 HEMAT ${formatRp(maxPromoPerUnit)}!"`,
+    hasPromoDiscount
+      ? `"LAGI LEWAT? COBAIN ${activeProduct.name.toUpperCase()} HARI INI — BELI 2 HEMAT ${formatRp(promoDiscount)}!"`
+      : `"LAGI LEWAT? COBAIN ${activeProduct.name.toUpperCase()} HARI INI — STOK FRESH & SIAP BUNGKUS!"`,
     `"STOK READY! ${activeProduct.name.toUpperCase()} HANYA ${formatRp(sellingPrice)} • BISA PESAN ANTAR SEKITAR SINI"`
   ];
 
-  const defaultUpsellScript = `"Kak, mumpung sekalian dibungkus, mau tambah 1 ${cat.unit} ${activeProduct.name} lagi sekalian buat keluarga atau stok di rumah? Khusus nambah sekarang saya potong ${formatRp(maxPromoPerUnit)}, jadi lebih hemat."`;
+  const defaultUpsellScript = hasPromoDiscount
+    ? `"Kak, mumpung sekalian dibungkus, mau tambah 1 ${cat.unit} ${activeProduct.name} lagi sekalian buat keluarga atau stok di rumah? Khusus nambah sekarang saya potong ${formatRp(promoDiscount)}, jadi lebih hemat."`
+    : `"Kak, mumpung sekalian dibungkus, mau tambah 1 ${cat.unit} ${activeProduct.name} lagi sekalian buat keluarga atau stok di rumah? Mumpung stoknya masih fresh baru siap."`;
   const resolvedUpsellScript = resolveText('upsell', defaultUpsellScript);
 
-  const defaultMagnetPrompt = `Kamu adalah Mentor Pakar Marketing Lapangan khusus UMKM dengan pengalaman lebih dari 20 tahun membantu pedagang kecil menaikkan omzet secara realistis tanpa tekor.
-Data lapak saya:
-- Produk: "${activeProduct.name}"
-- Kategori / Jenis Produk: ${cat.label} (satuan jual: ${cat.unit})
-- Harga jual: ${formatRp(sellingPrice)} per ${cat.unit} | HPP: ${formatRp(hpp)} | Laba kotor: ${formatRp(grossProfitPerUnit)}
-- Plafon MAKSIMAL biaya promo/bonus (40% laba kotor): ${formatRp(maxPromoPerUnit)} per transaksi (wajib TIDAK boleh dilanggar agar tidak rugi).
-- Lokasi jualan: ${activeProduct.locationType}
-
-Berikan solusi marketing yang cerdas, membumi, dan bahasanya 100% sesuai karakter produk ${cat.label}:
-1. 5 kalimat papan tulis / spanduk kecil depan lapak (maksimal 8 kata per kalimat) yang mencolok dibaca pengendara motor dalam 2 detik.
-2. 3 taktik pancingan keramaian lapangan yang realistis dengan modal promo maksimal ${formatRp(maxPromoPerUnit)} per transaksi.`;
+  const defaultMagnetPrompt = `Mentor Marketing UMKM: buatkan 5 kalimat papan depan lapak (maks 8 kata) & 3 taktik pancingan keramaian lapangan untuk produk "${activeProduct.name}" (${cat.label}, harga ${formatRp(sellingPrice)}/${cat.unit}, keunggulan: ${advantageText}, ${hasPromoDiscount ? `pancingan promo ${formatRp(promoDiscount)}/transaksi, ` : ''}lokasi ${activeProduct.locationType}).`;
   const resolvedMagnetPrompt = resolveText('prompt-magnet', defaultMagnetPrompt);
 
   const defaultWaScripts = [
     {
       id: 'wa-lapar',
       label: `1. Status WA Waktu Terbaik (${cat.peakMoment})`,
-      defaultText: `Ready hari ini (${cat.freshState})!\n\n${activeProduct.name} — cuma ${formatRp(sellingPrice)}/${cat.unit}.\nKeunggulan: ${cat.benefitPhrase}.\n\nStok terbatas biar kualitas selalu terjaga. Yang mau disisihin duluan atau diantar area dekat sini, langsung balas status ini ya!`
+      defaultText: `Ready hari ini (${cat.freshState})!\n\n${activeProduct.name} — cuma ${formatRp(sellingPrice)}/${cat.unit}.\nKeunggulan: ${advantageText}.\n\nStok terbatas biar kualitas selalu terjaga. Yang mau disisihin duluan atau diantar area dekat sini, langsung balas status ini ya!`
     },
     {
       id: 'wa-japri',
       label: '2. Japri Halus Pelanggan Lama (Anti-Spam)',
-      defaultText: `Assalamu'alaikum / Halo Kak, apa kabar? Semoga sehat & lancar terus aktivitasnya ya.\n\nSekadar ngabarin, hari ini lapak buka dan stok ${activeProduct.name} (${cat.freshState}) sudah ready. Khusus pelanggan langganan hari ini ada potongan hemat ${formatRp(maxPromoPerUnit)} kalau mau pesan lagi.\n\nKalau pas lagi butuh, kabari aja ya Kak. Terima kasih banyak!`
+      defaultText: hasPromoDiscount
+        ? `Assalamu'alaikum / Halo Kak, apa kabar? Semoga sehat & lancar terus aktivitasnya ya.\n\nSekadar ngabarin, hari ini lapak buka dan stok ${activeProduct.name} (${cat.freshState}) sudah ready. Khusus pelanggan langganan hari ini ada potongan hemat ${formatRp(promoDiscount)} kalau mau pesan lagi.\n\nKalau pas lagi butuh, kabari aja ya Kak. Terima kasih banyak!`
+        : `Assalamu'alaikum / Halo Kak, apa kabar? Semoga sehat & lancar terus aktivitasnya ya.\n\nSekadar ngabarin, hari ini lapak buka dan stok ${activeProduct.name} (${cat.freshState}) sudah ready. Kalau mau disisihin duluan sebelum kehabisan, kabari aja ya Kak. Terima kasih banyak!`
     },
     {
       id: 'wa-grup',
       label: '3. Penawaran Sopan Grup RT / Komplek / Kantor',
-      defaultText: `Permisi Bapak/Ibu & rekan-rekan, izin info produk usaha kecil kami hari ini.\n\nReady ${activeProduct.name} (${formatRp(sellingPrice)}/${cat.unit}) — ${cat.benefitPhrase}.\n\nYang mau titip sekalian diantar ke rumah/ruangan tanpa ribet keluar, silakan ketik jumlah pesanannya di WA pribadi saya ya. Terima kasih banyak!`
+      defaultText: `Permisi Bapak/Ibu & rekan-rekan, izin info produk usaha kecil kami hari ini.\n\nReady ${activeProduct.name} (${formatRp(sellingPrice)}/${cat.unit}) — ${advantageText}.\n\nYang mau titip sekalian diantar ke rumah/ruangan tanpa ribet keluar, silakan ketik jumlah pesanannya di WA pribadi saya ya. Terima kasih banyak!`
     }
   ];
 
-  const defaultWaPrompt = `Kamu adalah Mentor Pakar Copywriting & Marketing WhatsApp untuk UMKM lokal. Gaya bahasamu sopan, hangat, akrab seperti tetangga sendiri, dan 100% menyesuaikan karakter produk ${cat.label} (tidak kaku seperti robot).
-Data produk saya:
-- Produk: "${activeProduct.name}" (${cat.label})
-- Harga: ${formatRp(sellingPrice)}/${cat.unit}
-- Keunggulan utama: ${cat.benefitPhrase}
-- Batas aman promo/bonus: maksimal senilai ${formatRp(maxPromoPerUnit)}
-- Area pembeli: ${activeProduct.locationType}
-- Situasi saat ini: ${activeProduct.waScenario}
-
-Buatkan 3 variasi pesan WhatsApp siap kirim yang cerdas dan persuasif untuk situasi tersebut:
-1. Teks Status WhatsApp (singkat, memicu orang membalas status)
-2. Teks Japri personal ke pelanggan yang pernah beli sebelumnya
-3. Teks penawaran sopan untuk grup WA komplek/RT/kantor`;
+  const defaultWaPrompt = `Mentor Copywriting WhatsApp UMKM: buatkan 3 pesan WA siap kirim (1. Status WA singkat, 2. Japri pelanggan lama, 3. Info sopan grup RT/kantor) untuk produk "${activeProduct.name}" (${cat.label}, harga ${formatRp(sellingPrice)}/${cat.unit}, keunggulan: ${advantageText}, ${hasPromoDiscount ? `potongan promo ${formatRp(promoDiscount)}, ` : ''}lokasi ${activeProduct.locationType}, momen: ${activeProduct.waScenario}).`;
   const resolvedWaPrompt = resolveText('prompt-wa', defaultWaPrompt);
 
-  const stampX = Math.max(3, Math.min(15, Number(activeProduct.stampBuyCount) || 6));
-  const stampTotalRevenue = sellingPrice * stampX;
-  const stampTotalHpp = hpp * (stampX + 1);
-  const stampNetProfit = stampTotalRevenue - stampTotalHpp;
-  const normalProfitForX = grossProfitPerUnit * stampX;
-  const stampPromoRatio =
-    normalProfitForX > 0 ? Math.round((hpp / normalProfitForX) * 100) : 100;
-  const isStampSafe = isMarginHealthy && stampPromoRatio <= 40 && stampNetProfit > 0;
-
-  const defaultStampRulesText = `KARTU PELANGGAN SETIA — ${activeProduct.name.toUpperCase()}\nBeli ${stampX} ${cat.unit} (${formatRp(sellingPrice)}/${cat.unit}), GRATIS 1 ${cat.unit} di kunjungan ke-${stampX + 1}!\nSyarat: 1 stempel per transaksi • Berlaku untuk pembelian langsung di lapak maupun pesan via WA.`;
-  const resolvedStampRulesText = resolveText('stamp-rules', defaultStampRulesText);
+  const defaultAnalysisPrompt = `Mentor Analisa & Strategi Pemasaran UMKM: bedah perkembangan dan penurunan usaha saya, lalu berikan solusi pemasaran yang konkret dan mudah dijalankan. DATA USAHA: Produk "${activeProduct.name}" (${cat.label}, harga ${formatRp(sellingPrice)}/${cat.unit}, keunggulan: ${advantageText}, lokasi ${activeProduct.locationType}). KONDISI TREN: ${activeProduct.businessTrend}. PERKEMBANGAN POSITIF: ${activeProduct.businessGrowth}. PENURUNAN / KENDALA: ${activeProduct.businessDecline}.${activeProduct.businessNotes ? ` CATATAN: ${activeProduct.businessNotes}.` : ''} Berikan: 1. Analisa akar penyebab perkembangan & penurunan, 2. Cara mempertahankan hal yang sudah berkembang, 3. 3 solusi promosi lapangan untuk membalikkan penurunan, 4. Contoh kalimat penawaran siap pakai.`;
+  const resolvedAnalysisPrompt = resolveText('prompt-analysis', defaultAnalysisPrompt);
 
   const shortLocation = activeProduct.locationType.split('/')[0].trim();
   const formattedUnitPrice = formatRp(sellingPrice);
@@ -1415,7 +1463,7 @@ Buatkan 3 variasi pesan WhatsApp siap kirim yang cerdas dan persuasif untuk situ
       psychologyAngle: 'Psikologi Anti-Rugi & Bukti Kualitas Nyata',
       steps: cat.videoSteps1,
       defaultScreenText: `"Cuma ${formattedUnitPrice}/${cat.unit} — Kualitas Asli Tanpa Pelit!"`,
-      defaultCaption: `Ready hari ini (${cat.freshState}), harga jujur ${formattedUnitPrice}/${cat.unit} dengan ${cat.benefitPhrase}. Yang di sekitar ${shortLocation}, langsung mampir atau pesan lewat WA ya! #umkm #usahalokal #jualanlaris`
+      defaultCaption: `Ready hari ini (${cat.freshState}), harga jujur ${formattedUnitPrice}/${cat.unit} dengan ${advantageText}. Yang di sekitar ${shortLocation}, langsung mampir atau pesan lewat WA ya! #umkm #usahalokal #jualanlaris`
     },
     {
       title: '2. Perbandingan Ukuran Asli & Patokan Lokasi Lapak',
@@ -1429,39 +1477,30 @@ Buatkan 3 variasi pesan WhatsApp siap kirim yang cerdas dan persuasif untuk situ
       psychologyAngle: 'Psikologi Nilai Tambah & Hemat Cerdas',
       steps: [
         'Persiapan & Cahaya: Siapkan 2 kemasan produk berdampingan di atas meja lapak yang bersih dengan pencahayaan terang.',
-        'Detik 0–2 (Hook Visual): Tangan menata 2 kemasan sekaligus lalu menunjuk bonus/potongan hematnya secara jelas.',
+        'Detik 0–2 (Hook Visual): Tangan menata 2 kemasan sekaligus lalu menunjuk kelengkapan paketnya secara jelas.',
         'Detik 3–5 (Bukti Kualitas): Perlihatkan kelengkapan isi kedua kemasan dari sudut atas (top-angle) agar terlihat melimpah.',
-        'Detik 6–7 (Penutup & Harga): Kemas rapi kedua produk dalam satu kantong siap bawa dengan teks promo hemat di layar.'
+        'Detik 6–7 (Penutup & Harga): Kemas rapi kedua produk dalam satu kantong siap bawa dengan teks penawaran di layar.'
       ],
-      defaultScreenText: `"Ambil 2 Lebih Hemat ${formatRp(maxPromoPerUnit)} — Stok Terbatas!"`,
-      defaultCaption: `Banyak pelanggan langganan yang langsung ambil 2 ${cat.unit} ${activeProduct.name} buat stok di rumah karena lebih hemat ${formatRp(maxPromoPerUnit)}. Balas status ini atau chat WA sebelum kehabisan! #promolokal #umkmindonesia`
+      defaultScreenText: hasPromoDiscount
+        ? `"Ambil 2 Lebih Hemat ${formatRp(promoDiscount)} — Stok Terbatas!"`
+        : `"Paket Hemat Beli 2 ${cat.unitCap} — Stok Terbatas!"`,
+      defaultCaption: `Banyak pelanggan langganan yang langsung ambil 2 ${cat.unit} ${activeProduct.name} buat stok di rumah karena lebih praktis & puas. Balas status ini atau chat WA sebelum kehabisan! #promolokal #umkmindonesia`
     },
     {
-      title: '4. Bukti Pesanan Siap Kirim & Kartu Pelanggan Setia',
-      psychologyAngle: 'Psikologi Bukti Sosial & Loyalitas Pelanggan',
+      title: '4. Bukti Pesanan Siap Kirim & Suasana Lapak Aktif',
+      psychologyAngle: 'Psikologi Bukti Sosial & Kepercayaan Pembeli Sekitar',
       steps: [
         'Persiapan & Cahaya: Jejerkan pesanan pelanggan yang sudah selesai dikemas rapi di meja depan lapak.',
         'Detik 0–2 (Hook Visual): Geser kamera menyusuri deretan kemasan pesanan siap kirim untuk menunjukkan lapak aktif dan dipercaya pembeli.',
-        'Detik 3–5 (Bukti Kualitas): Tangan menyelipkan kartu stempel "Beli ' + stampX + ' Gratis 1" ke dalam kemasan.',
+        'Detik 3–5 (Bukti Kualitas): Tangan mengecek kerapian segel kemasan serta kelengkapan pesanan sebelum diantar/diambil.',
         'Detik 6–7 (Penutup & Harga): Sorot tulisan cara pemesanan WhatsApp dan jam buka lapak hari ini.'
       ],
-      defaultScreenText: `"Beli ${stampX} Gratis 1 ${cat.unitCap} • Terima Kasih Pelanggan Setia!"`,
-      defaultCaption: `Terima kasih buat warga sekitar ${shortLocation} yang sudah langganan ${activeProduct.name}. Jangan lupa minta kartu stempelnya tiap transaksi biar dapat gratis 1 ${cat.unit}! #repeatorder #pelanggansetia`
+      defaultScreenText: `"Terima Kasih Pelanggan Setia ${shortLocation} • Ready Setiap Hari!"`,
+      defaultCaption: `Terima kasih buat warga sekitar ${shortLocation} yang sudah langganan ${activeProduct.name}. Yang mau titip pesan buat hari ini, langsung chat WA ya! #usahalokal #pelanggansetia`
     }
   ];
 
-  const defaultVideoPrompt = `Sutradara Konten Video Pendek UMKM: buatkan 3 ide video promosi 7 detik yang profesional, 100% tanpa wajah (fokus tangan & detail produk), dan tanpa musik latar, pakai bahasa sederhana.
-
-DATA PRODUK:
-- Produk: ${activeProduct.name} (${cat.label}, satuan ${cat.unit})
-- Harga: ${formatRp(sellingPrice)}/${cat.unit} | Batas Promo: maks ${formatRp(maxPromoPerUnit)}
-- Keunggulan: ${cat.benefitPhrase}
-- Lokasi: ${activeProduct.locationType}
-- Fokus Video: ${activeProduct.videoGoal}
-
-Tulis lengkap per ide:
-1. Konsep video & langkah pembuatan (Persiapan Cahaya, Detik 0–2 Hook, Detik 3–5 Bukti Kualitas, Detik 6–7 Penutup Harga).
-2. Teks besar di layar (maks 6 kata) + Caption lokal siap posting.`;
+  const defaultVideoPrompt = `Sutradara Konten Video UMKM: buatkan 3 ide video promosi 7 detik yang profesional, 100% tanpa wajah (fokus tangan & detail produk), dan tanpa musik latar untuk "${activeProduct.name}" (${cat.label}, harga ${formatRp(sellingPrice)}/${cat.unit}, keunggulan: ${advantageText}, lokasi ${activeProduct.locationType}, fokus: ${activeProduct.videoGoal}). Tulis langkah rekam detik 0-7, teks besar di layar, dan caption lokal.`;
   const resolvedVideoPrompt = resolveText('prompt-video', defaultVideoPrompt);
 
   const dailyChecklistLabels = [
@@ -1469,44 +1508,17 @@ Tulis lengkap per ide:
     'Area depan lapak bersih, terang, dan tidak terhalang barang yang menutupi pandangan pembeli.',
     'Uang kembalian pecahan kecil (Rp 1.000, Rp 2.000, Rp 5.000, Rp 10.000) sudah siap di laci.',
     'Minimal 1 foto/video singkat 7 detik yang terang dan rapi sudah diunggah ke Status WhatsApp.',
-    `Stok produk (${cat.freshState}) & kemasan siap pakai untuk mengejar target ${targetUnitsPerDay} ${cat.unit} hari ini.`
+    `Stok produk (${cat.freshState}) & kemasan bersih sudah tertata rapi siap melayani pembeli hari ini.`
   ];
 
-  const defaultMasterAssistantPrompt = `Mentor Pakar Marketing UMKM: bantu atasi masalah lapak saya dengan solusi lapangan yang cerdas, bahasa sederhana, & anti-boncos.
-
-DATA LAPAK:
-- Produk: ${activeProduct.name} (${cat.label}, satuan ${cat.unit})
-- Harga Jual: ${formatRp(sellingPrice)} | HPP: ${formatRp(hpp)} | Laba Kotor: ${formatRp(grossProfitPerUnit)} (${marginPercent}%)
-- Target Harian: ${formatRp(dailyTargetOmzet)} (${targetUnitsPerDay} ${cat.unit})
-- Batas Aman Promo (Maks 40%): ${formatRp(maxPromoPerUnit)}/${cat.unit}
-- Lokasi: ${activeProduct.locationType}
-
-MASALAH UTAMA SAYA:
-"${activeProduct.merchantProblem}"
-
-Berikan:
-1. Akar masalah paling mungkin di lapangan.
-2. 3 solusi praktis yang bisa langsung dikerjakan hari ini dengan biaya promo maks ${formatRp(maxPromoPerUnit)}/transaksi.
-3. Contoh kalimat penawaran siap pakai yang natural untuk ${cat.label}.`;
+  const defaultMasterAssistantPrompt = `Mentor Marketing UMKM: bantu atasi masalah lapak saya "${activeProduct.merchantProblem}" untuk produk "${activeProduct.name}" (${cat.label}, harga ${formatRp(sellingPrice)}/${cat.unit}, keunggulan: ${advantageText}, ${hasPromoDiscount ? `pancingan promo ${formatRp(promoDiscount)}/transaksi, ` : ''}lokasi ${activeProduct.locationType}). Berikan akar masalah, 3 solusi pemasaran praktis hari ini, dan contoh kalimat penawarannya.`;
   const resolvedMasterAssistantPrompt = resolveText(
     'prompt-master',
     defaultMasterAssistantPrompt
   );
 
   const b = activeProduct.banner;
-  const defaultBannerAIPrompt = `Buatkan gambar banner promosi komersial yang PROFESIONAL, FOTOREALISTIS, SIMPLE, dan ELEGAN untuk UMKM.
-
-DESAIN & VISUAL:
-- Ukuran/Rasio: ${b.aspectRatio}
-- Gaya: ${b.aiStyle}. Layout bersih, whitespace lega, tipografi sans-serif tegas mudah dibaca dari jauh, tanpa kartun/stiker norak.
-- Foto Utama: Foto studio komersial realistis produk "${activeProduct.name}" (${cat.label}) di tengah dengan pencahayaan lembut & bayangan alami (100% tanpa wajah).
-
-TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
-- Atas (kecil elegan): "${b.shopName.toUpperCase()}"
-- Headline Utama (besar tebal): "${b.headline.toUpperCase()}"
-- Sub-judul: "${b.offerText}"
-- Harga Coret: "${formatRp(b.normalPrice)}" | Harga Promo Utama (besar): "${formatRp(b.promoPrice)} / ${cat.unit}"
-- Bawah (Footer): "${b.contactInfo} • ${shortLocation}"`;
+  const defaultBannerAIPrompt = `Buatkan gambar banner promosi komersial yang fotorealistis, simple, dan elegan untuk UMKM. Rasio: ${b.aspectRatio}. Gaya: ${b.aiStyle}, layout bersih tanpa kartun norak, foto studio produk "${activeProduct.name}" (${cat.label}, 100% tanpa wajah). Teks jelas: Nama Lapak "${b.shopName.toUpperCase()}", Headline "${b.headline.toUpperCase()}", Penawaran "${b.offerText}", Harga Coret "${formatRp(b.normalPrice)}", Harga Promo "${formatRp(b.promoPrice)}/${cat.unit}", Kontak "${b.contactInfo} (${shortLocation})".`;
   const resolvedBannerAIPrompt = resolveText('prompt-banner', defaultBannerAIPrompt);
 
   const currentFeature =
@@ -1516,11 +1528,11 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
     if (!currentFeature) return null;
 
     switch (currentFeature.id) {
-      case 'margin':
+      case 'data':
         return (
           <div className="space-y-6">
             <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 sm:p-6 space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F6E4A] mb-1.5">
                     Jenis / Kategori Produk
@@ -1546,7 +1558,42 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
                     type="text"
                     value={activeProduct.name}
                     onChange={(e) => updateActiveProduct({ name: e.target.value })}
+                    placeholder="Contoh: Es Teh Jumbo & Lemon Segar"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#0F6E4A]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                    Harga Jual / {cat.unitCap} (Rp)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="500"
+                    value={activeProduct.sellingPrice}
+                    onChange={(e) =>
+                      updateActiveProduct({ sellingPrice: Number(e.target.value) })
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm font-bold tabular-nums text-[#0F172A] focus:outline-none focus:border-[#0F6E4A]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                    Potongan Pancingan (Opsional, Rp)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="500"
+                    value={activeProduct.promoDiscount}
+                    onChange={(e) =>
+                      updateActiveProduct({ promoDiscount: Number(e.target.value) })
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm font-bold tabular-nums text-[#0F172A] focus:outline-none focus:border-[#0F6E4A]"
                   />
                 </div>
 
@@ -1568,102 +1615,62 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
-                    Harga Jual / {cat.unitCap} (Rp)
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="500"
-                    value={activeProduct.sellingPrice}
-                    onChange={(e) =>
-                      updateActiveProduct({ sellingPrice: Number(e.target.value) })
-                    }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm font-bold tabular-nums text-[#0F172A] focus:outline-none focus:border-[#0F6E4A]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
-                    HPP / Modal per {cat.unitCap} (Rp)
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="500"
-                    value={activeProduct.hpp}
-                    onChange={(e) => updateActiveProduct({ hpp: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm font-bold tabular-nums text-[#0F172A] focus:outline-none focus:border-[#0F6E4A]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
-                    Target Omzet Harian (Rp)
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="10000"
-                    value={activeProduct.dailyTargetOmzet}
-                    onChange={(e) =>
-                      updateActiveProduct({ dailyTargetOmzet: Number(e.target.value) })
-                    }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm font-bold tabular-nums text-[#0F172A] focus:outline-none focus:border-[#0F6E4A]"
-                  />
-                </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                  Keunggulan Utama Produk (Otomatis Dipakai di Skrip WA, Video, &amp; Banner)
+                </label>
+                <input
+                  type="text"
+                  value={activeProduct.uniqueAdvantage}
+                  onChange={(e) => updateActiveProduct({ uniqueAdvantage: e.target.value })}
+                  placeholder="Contoh: racikan kental, gula asli, & porsi jumbo"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm text-[#0F172A] focus:outline-none focus:border-[#0F6E4A]"
+                />
               </div>
             </div>
 
-            {!isMarginHealthy ? (
-              <div className="p-5 rounded-2xl bg-red-50 border border-red-200 flex items-start gap-3">
-                <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-heading font-bold text-sm text-red-800">
-                    Peringatan Boncos: Harga Jual Lebih Kecil atau Sama dengan HPP
-                  </h3>
-                  <p className="text-xs text-red-700 mt-1 leading-relaxed">
-                    Naikkan harga jual atau tekan biaya modal/kemasan (HPP) per {cat.unit} terlebih dahulu agar Anda punya ruang laba kotor untuk biaya promo.
-                  </p>
-                </div>
+            <div className="bg-[#ECFDF5]/60 rounded-2xl border border-[#A7F3D0] p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#0F6E4A]">
+                  Ringkasan Profil Promosi Aktif
+                </span>
+                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0F6E4A] border border-[#A7F3D0]">
+                  Otomatis Terhubung ke Fitur 2 – 7
+                </span>
               </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
-                    Laba Kotor per {cat.unitCap}
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div className="bg-white rounded-xl p-3.5 border border-[#E2E8F0]">
+                  <span className="text-[#64748B] block">Produk &amp; Satuan</span>
+                  <strong className="text-sm text-[#0F172A] block mt-0.5">
+                    {activeProduct.name}
+                  </strong>
+                  <span className="text-[#0F6E4A] font-semibold">
+                    {cat.label} ({cat.unit})
                   </span>
-                  <div className="font-heading text-2xl font-extrabold text-[#0F172A] tabular-nums mt-1">
-                    {formatRp(grossProfitPerUnit)}{' '}
-                    <span className="text-sm font-semibold text-[#0F6E4A]">
-                      ({marginPercent}%)
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#64748B] mt-2">
-                    Target jual harian:{' '}
-                    <strong className="text-[#0F172A]">
-                      {targetUnitsPerDay} {cat.unit}
-                    </strong>{' '}
-                    (Potensi laba kotor {formatRp(dailyGrossProfit)}/hari).
-                  </p>
                 </div>
 
-                <div className="bg-[#FFFBEB] rounded-2xl border border-[#FDE68A] shadow-sm p-5">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
-                    Plafon Aman Biaya Promo (Maks 40%)
+                <div className="bg-white rounded-xl p-3.5 border border-[#E2E8F0]">
+                  <span className="text-[#64748B] block">Harga Jual &amp; Promo</span>
+                  <strong className="text-sm text-[#0F172A] tabular-nums block mt-0.5">
+                    {formatRp(sellingPrice)} / {cat.unit}
+                  </strong>
+                  <span className="text-[#0F6E4A] font-semibold">
+                    {hasPromoDiscount
+                      ? `Pancingan Hemat: ${formatRp(promoDiscount)}`
+                      : 'Tanpa potongan (fokus bonus)'}
                   </span>
-                  <div className="font-heading text-2xl font-extrabold text-[#B45309] tabular-nums mt-1">
-                    {formatRp(maxPromoPerUnit)}{' '}
-                    <span className="text-xs font-semibold text-[#92400E]">
-                      / {cat.unit}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#92400E] mt-2 leading-relaxed">
-                    Anggaran pancingan harian: <strong>{formatRp(maxPromoDaily)}/hari</strong>. Angka &amp; bahasa kategori <strong>{cat.label}</strong> otomatis diterapkan ke seluruh fitur.
-                  </p>
+                </div>
+
+                <div className="bg-white rounded-xl p-3.5 border border-[#E2E8F0]">
+                  <span className="text-[#64748B] block">Area Target Pembeli</span>
+                  <strong className="text-sm text-[#0F172A] block mt-0.5">
+                    {shortLocation}
+                  </strong>
+                  <span className="text-[#475569] line-clamp-1">{advantageText}</span>
                 </div>
               </div>
-            )}
+            </div>
           </div>
         );
 
@@ -1671,12 +1678,12 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
         return (
           <div className="space-y-6">
             <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 sm:p-6">
-              <div className="flex items-center justify-between gap-2 mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h3 className="font-heading font-bold text-base text-[#0F172A]">
                   Pilih 1 dari 4 Taktik Pancingan Keramaian ({cat.label})
                 </h3>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] tabular-nums">
-                  Plafon: {formatRp(maxPromoPerUnit)}
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#0F6E4A] border border-[#A7F3D0] tabular-nums">
+                  Harga: {formatRp(sellingPrice)}/{cat.unit}
                 </span>
               </div>
 
@@ -1762,13 +1769,16 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
 
             <ChatGPTMentorCard
               title="Riset Ide Pancingan Lain via ChatGPT Gratis"
-              subtitle={`Prompt di bawah sudah otomatis memuat produk "${activeProduct.name}" (${cat.label}), lokasi, dan batas aman promo ${formatRp(maxPromoPerUnit)}/${cat.unit}.`}
+              subtitle={`Prompt di bawah sudah otomatis memuat produk "${activeProduct.name}" (${cat.label}), harga jual, dan lokasi lapak Anda.`}
               buttonLabel="Riset di ChatGPT Gratis"
               promptValue={resolvedMagnetPrompt}
               isCustomized={isTextCustomized('prompt-magnet')}
               onSavePrompt={(val) => saveCustomText('prompt-magnet', val)}
               onResetPrompt={() => resetCustomText('prompt-magnet')}
-              onOpenChatGPT={openChatGPTWithPrompt}
+              onSyncCopyPrompt={(txt) => {
+                syncCopyToClipboard(txt);
+                showToast('Membuka ChatGPT & menyalin prompt ke clipboard...');
+              }}
               onCopyPrompt={(txt) => handleCopy(txt, 'magnet-prompt')}
               isCopied={copiedId === 'magnet-prompt'}
             />
@@ -1835,7 +1845,10 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
               isCustomized={isTextCustomized('prompt-wa')}
               onSavePrompt={(val) => saveCustomText('prompt-wa', val)}
               onResetPrompt={() => resetCustomText('prompt-wa')}
-              onOpenChatGPT={openChatGPTWithPrompt}
+              onSyncCopyPrompt={(txt) => {
+                syncCopyToClipboard(txt);
+                showToast('Membuka ChatGPT & menyalin prompt ke clipboard...');
+              }}
               onCopyPrompt={(txt) => handleCopy(txt, 'wa-prompt')}
               isCopied={copiedId === 'wa-prompt'}
             >
@@ -1869,106 +1882,168 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
           </div>
         );
 
-      case 'stamp':
+      case 'analysis':
         return (
           <div className="space-y-6">
             <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 sm:p-6 space-y-5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
-                  Atur Skema: Beli {stampX} {cat.unitCap} Gratis 1 {cat.unitCap}
-                </span>
-                <span className="font-heading text-lg font-extrabold text-[#0F6E4A] tabular-nums">
-                  {stampX}x Beli + 1 Gratis
-                </span>
-              </div>
-
-              <input
-                type="range"
-                min="3"
-                max="15"
-                value={stampX}
-                onChange={(e) =>
-                  updateActiveProduct({ stampBuyCount: Number(e.target.value) })
-                }
-                className="w-full"
-              />
-              <div className="flex justify-between text-[11px] text-[#64748B] tabular-nums">
-                <span>Beli 3 Gratis 1 (Cepat)</span>
-                <span>Beli 8 Gratis 1 (Sedang)</span>
-                <span>Beli 15 Gratis 1 (Aman)</span>
-              </div>
-
-              <div
-                className={`p-4 rounded-xl border flex items-start gap-3 ${
-                  isStampSafe
-                    ? 'bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]'
-                    : 'bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]'
-                }`}
-              >
-                {isStampSafe ? (
-                  <ShieldCheck className="w-5 h-5 text-[#0F6E4A] shrink-0 mt-0.5" />
-                ) : (
-                  <AlertTriangle className="w-5 h-5 text-[#D97706] shrink-0 mt-0.5" />
-                )}
-                <div className="text-xs leading-relaxed">
-                  <div className="font-heading font-bold text-sm">
-                    {isStampSafe
-                      ? `STATUS AMAN & ANTI-BONCOS (Beban Hadiah ${stampPromoRatio}% dari Laba Kotor)`
-                      : `WASPADA MARGIN TIPIS (Beban Hadiah ${stampPromoRatio}% — Melebihi Batas 40%)`}
-                  </div>
-                  <p className="mt-1">
-                    {isStampSafe
-                      ? `Dari ${stampX} transaksi berbayar (${formatRp(stampTotalRevenue)}), setelah dipotong modal ${stampX + 1} ${cat.unit} (${formatRp(stampTotalHpp)}), Anda tetap mengantongi laba bersih ${formatRp(stampNetProfit)}.`
-                      : `Geser slider ke kanan (perbanyak syarat jumlah pembelian) agar beban HPP 1 ${cat.unit} gratis (${formatRp(hpp)}) berada di bawah 40% laba kotor.`}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 sm:p-6 space-y-4">
-              <h3 className="font-heading font-bold text-base text-[#0F172A]">
-                Pratinjau &amp; Teks Aturan Kartu Stempel
-              </h3>
-
-              <div className="p-5 rounded-2xl border-2 border-dashed border-[#0F6E4A]/40 bg-[#F6F8F7]">
-                <div className="text-center mb-4">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#0F6E4A]">
-                    KARTU PELANGGAN SETIA
-                  </span>
-                  <h4 className="font-heading font-extrabold text-lg text-[#0F172A] mt-0.5">
-                    {activeProduct.name}
-                  </h4>
-                  <p className="text-xs text-[#475569]">
-                    Kumpulkan {stampX} stempel pembelian, GRATIS 1 {cat.unit} berikutnya!
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-4 sm:grid-cols-6 gap-2.5 max-w-md mx-auto">
-                  {Array.from({ length: stampX }).map((_, idx) => (
-                    <div
-                      key={idx}
-                      className="aspect-square rounded-xl bg-white border border-[#CBD5E1] flex flex-col items-center justify-center text-xs font-bold text-[#64748B]"
-                    >
-                      <span>#{idx + 1}</span>
-                    </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F6E4A] mb-1.5">
+                  1. Kondisi Tren Penjualan Usaha Anda Saat Ini
+                </label>
+                <select
+                  value={activeProduct.businessTrend}
+                  onChange={(e) =>
+                    handleAnalysisFieldChange({ businessTrend: e.target.value })
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#0F6E4A]/35 text-sm font-bold text-[#0F172A] bg-[#ECFDF5]/35 focus:outline-none focus:border-[#0F6E4A]"
+                >
+                  {TREND_OPTIONS.map((trend) => (
+                    <option key={trend} value={trend}>
+                      {trend}
+                    </option>
                   ))}
-                  <div className="aspect-square rounded-xl bg-[#0F6E4A] text-white flex flex-col items-center justify-center text-[11px] font-extrabold tracking-wide shadow-sm">
-                    <span>GRATIS</span>
-                    <span>1 {cat.unit.toUpperCase()}</span>
-                  </div>
+                </select>
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-1.5">
+                  <TrendingUp className="w-4 h-4 text-[#0F6E4A]" />
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#0F6E4A]">
+                    2. Apa Saja Perkembangan / Hal Positif di Usaha Anda?
+                  </label>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {GROWTH_PRESETS.map((item, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() =>
+                        appendPresetItem(
+                          'businessGrowth',
+                          activeProduct.businessGrowth,
+                          item
+                        )
+                      }
+                      className="px-2.5 py-1 rounded-lg bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] text-[11px] font-semibold text-[#065F46] transition"
+                    >
+                      + {item}
+                    </button>
+                  ))}
+                </div>
+
+                <textarea
+                  rows={3}
+                  value={activeProduct.businessGrowth}
+                  onChange={(e) =>
+                    handleAnalysisFieldChange({ businessGrowth: e.target.value })
+                  }
+                  placeholder="Tulis hal-hal yang sudah berkembang atau berjalan baik di lapak Anda..."
+                  className="w-full p-3 rounded-xl border border-[#CBD5E1] bg-white text-xs sm:text-sm text-[#0F172A] leading-relaxed focus:outline-none focus:border-[#0F6E4A] focus:ring-2 focus:ring-[#0F6E4A]/15"
+                />
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-1.5">
+                  <TrendingDown className="w-4 h-4 text-[#B45309]" />
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#B45309]">
+                    3. Apa Saja Penurunan / Bagian yang Masih Lemah?
+                  </label>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {DECLINE_PRESETS.map((item, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() =>
+                        appendPresetItem(
+                          'businessDecline',
+                          activeProduct.businessDecline,
+                          item
+                        )
+                      }
+                      className="px-2.5 py-1 rounded-lg bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[11px] font-semibold text-[#92400E] transition"
+                    >
+                      + {item}
+                    </button>
+                  ))}
+                </div>
+
+                <textarea
+                  rows={3}
+                  value={activeProduct.businessDecline}
+                  onChange={(e) =>
+                    handleAnalysisFieldChange({ businessDecline: e.target.value })
+                  }
+                  placeholder="Tulis bagian mana yang mengalami penurunan pembeli atau terasa masih berat..."
+                  className="w-full p-3 rounded-xl border border-[#CBD5E1] bg-white text-xs sm:text-sm text-[#0F172A] leading-relaxed focus:outline-none focus:border-[#0F6E4A] focus:ring-2 focus:ring-[#0F6E4A]/15"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                  4. Catatan Tambahan / Situasi Sekitar Lapak (Opsional)
+                </label>
+                <input
+                  type="text"
+                  value={activeProduct.businessNotes}
+                  onChange={(e) =>
+                    handleAnalysisFieldChange({ businessNotes: e.target.value })
+                  }
+                  placeholder="Contoh: Baru buka 2 bulan, ada pesaing baru buka di dekat sini, dll."
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm text-[#0F172A] focus:outline-none focus:border-[#0F6E4A]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="bg-[#ECFDF5]/60 rounded-2xl border border-[#A7F3D0] p-5 space-y-2">
+                <div className="flex items-center gap-2 text-[#0F6E4A]">
+                  <TrendingUp className="w-5 h-5 shrink-0" />
+                  <h3 className="font-heading font-bold text-sm">
+                    Modal Kekuatan &amp; Perkembangan
+                  </h3>
+                </div>
+                <p className="text-xs text-[#065F46] leading-relaxed">
+                  {activeProduct.businessGrowth || 'Belum ada catatan perkembangan diisi.'}
+                </p>
+                <div className="pt-1 text-[11px] font-semibold text-[#0F6E4A]">
+                  Fokus: Pertahankan &amp; jadikan bahan bukti kepercayaan pembeli baru.
                 </div>
               </div>
 
-              <EditableReferenceBox
-                value={resolvedStampRulesText}
-                isCustomized={isTextCustomized('stamp-rules')}
-                onSave={(val) => saveCustomText('stamp-rules', val)}
-                onReset={() => resetCustomText('stamp-rules')}
-                onCopy={() => handleCopy(resolvedStampRulesText, 'stamp-rules')}
-                isCopied={copiedId === 'stamp-rules'}
-                rows={4}
-              />
+              <div className="bg-[#FFFBEB] rounded-2xl border border-[#FDE68A] p-5 space-y-2">
+                <div className="flex items-center gap-2 text-[#B45309]">
+                  <TrendingDown className="w-5 h-5 shrink-0" />
+                  <h3 className="font-heading font-bold text-sm">
+                    Titik Penurunan yang Perlu Diperbaiki
+                  </h3>
+                </div>
+                <p className="text-xs text-[#92400E] leading-relaxed">
+                  {activeProduct.businessDecline || 'Belum ada catatan penurunan diisi.'}
+                </p>
+                <div className="pt-1 text-[11px] font-semibold text-[#B45309]">
+                  Fokus: Perbaiki daya tarik visual, penawaran, &amp; penjangkauan sekitar.
+                </div>
+              </div>
             </div>
+
+            <ChatGPTMentorCard
+              title="Bedah Analisa & Dapatkan Solusi Lengkap di ChatGPT Gratis"
+              subtitle={`Seluruh catatan perkembangan dan penurunan "${activeProduct.name}" (${cat.label}) sudah dirangkum otomatis. Klik tombol di bawah untuk membedah akar penyebabnya dan mendapatkan solusi pemasaran langkah demi langkah.`}
+              buttonLabel="Analisa & Cari Solusi di ChatGPT Gratis"
+              promptValue={resolvedAnalysisPrompt}
+              isCustomized={isTextCustomized('prompt-analysis')}
+              onSavePrompt={(val) => saveCustomText('prompt-analysis', val)}
+              onResetPrompt={() => resetCustomText('prompt-analysis')}
+              onSyncCopyPrompt={(txt) => {
+                syncCopyToClipboard(txt);
+                showToast('Membuka ChatGPT & menyalin data analisa usaha...');
+              }}
+              onCopyPrompt={(txt) => handleCopy(txt, 'analysis-prompt')}
+              isCopied={copiedId === 'analysis-prompt'}
+            />
           </div>
         );
 
@@ -2019,7 +2094,10 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
               isCustomized={isTextCustomized('prompt-video')}
               onSavePrompt={(val) => saveCustomText('prompt-video', val)}
               onResetPrompt={() => resetCustomText('prompt-video')}
-              onOpenChatGPT={openChatGPTWithPrompt}
+              onSyncCopyPrompt={(txt) => {
+                syncCopyToClipboard(txt);
+                showToast('Membuka ChatGPT & menyalin prompt ke clipboard...');
+              }}
               onCopyPrompt={(txt) => handleCopy(txt, 'video-prompt')}
               isCopied={copiedId === 'video-prompt'}
             >
@@ -2112,13 +2190,16 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
 
             <ChatGPTMentorCard
               title="Mentor Pakar Marketing Lapak (ChatGPT Gratis)"
-              subtitle={`Ceritakan masalah jualan yang sedang Anda hadapi. Mentor AI akan membedah akar masalah dan memberi solusi marketing cerdas khusus kategori ${cat.label} dengan batas promo ${formatRp(maxPromoPerUnit)}/${cat.unit}.`}
+              subtitle={`Ceritakan kendala promosi yang sedang Anda hadapi. Mentor AI akan membedah akar masalah dan memberi solusi marketing cerdas khusus kategori ${cat.label}.`}
               buttonLabel="Konsultasi Solusi ke ChatGPT Gratis"
               promptValue={resolvedMasterAssistantPrompt}
               isCustomized={isTextCustomized('prompt-master')}
               onSavePrompt={(val) => saveCustomText('prompt-master', val)}
               onResetPrompt={() => resetCustomText('prompt-master')}
-              onOpenChatGPT={openChatGPTWithPrompt}
+              onSyncCopyPrompt={(txt) => {
+                syncCopyToClipboard(txt);
+                showToast('Membuka ChatGPT & menyalin prompt ke clipboard...');
+              }}
               onCopyPrompt={(txt) => handleCopy(txt, 'master-prompt')}
               isCopied={copiedId === 'master-prompt'}
             >
@@ -2157,7 +2238,7 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
 
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
-                    Atau Tulis Detail Masalah Lapak Anda Sendiri:
+                    Atau Tulis Detail Kendala Promosi Anda Sendiri:
                   </label>
                   <textarea
                     rows={3}
@@ -2318,7 +2399,10 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
               isCustomized={isTextCustomized('prompt-banner')}
               onSavePrompt={(val) => saveCustomText('prompt-banner', val)}
               onResetPrompt={() => resetCustomText('prompt-banner')}
-              onOpenChatGPT={openChatGPTWithPrompt}
+              onSyncCopyPrompt={(txt) => {
+                syncCopyToClipboard(txt);
+                showToast('Membuka ChatGPT & menyalin prompt banner ke clipboard...');
+              }}
               onCopyPrompt={(txt) => handleCopy(txt, 'banner-prompt')}
               isCopied={copiedId === 'banner-prompt'}
             />
@@ -2346,7 +2430,7 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
               <div className="flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-[#0F6E4A]" />
                 <h3 className="font-heading font-bold text-base text-[#0F172A]">
-                  Kamus Lapangan UMKM (Bahasa Sederhana)
+                  Kamus Promosi Lapangan UMKM (Bahasa Sederhana)
                 </h3>
               </div>
               <button
@@ -2389,11 +2473,11 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
                   LARISPRO 2027
                 </span>
                 <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#0F6E4A] border border-[#A7F3D0]">
-                  Pro Edition
+                  Pro Edition v2.3
                 </span>
               </div>
               <p className="text-[11px] text-[#64748B] hidden sm:block">
-                @isidompet.in • Panduan Praktis Keramaian Lapak
+                @isidompet.in • Panduan Praktis Promosi &amp; Keramaian Lapak
               </p>
             </div>
           </button>
@@ -2429,7 +2513,7 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
           <div className="space-y-6">
             <div className="border-b border-[#E2E8F0] pb-4">
               <h1 className="font-heading text-xl sm:text-2xl font-extrabold text-[#0F172A]">
-                Pilih Menu Alat Lapak
+                Pilih Menu Alat Promosi Lapak
               </h1>
               <p className="text-xs sm:text-sm text-[#64748B] mt-1">
                 Klik salah satu fitur di bawah ini untuk membuka ruang kerjanya.
@@ -2667,7 +2751,7 @@ TEKS DI DALAM BANNER (ejaan Indonesia persis & jelas):
       <footer className="bg-white border-t border-[#E2E8F0] mt-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
           <div>
-            <strong>LARISPRO 2027 Pro Edition</strong> • Akun aktif: {sessionEmail}
+            <strong>LARISPRO 2027 Pro Edition v2.3</strong> • Akun aktif: {sessionEmail}
           </div>
           <div>
             Branding Resmi{' '}
